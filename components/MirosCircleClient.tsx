@@ -12,6 +12,7 @@ import { CircleJoinSection } from "@/components/sections/miros-circle/CircleJoin
 import { MirosCircleHeroSection } from "@/components/sections/miros-circle/MirosCircleHeroSection";
 import { PropertyFaqSection } from "@/components/sections/property-details/PropertyFaqSection";
 import { PropertyStickyNav } from "@/components/sections/property-details/PropertyStickyNav";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import type { MirosCirclePageContent, SiteContent } from "@/types/content";
 
 const COOKIE_STORAGE_KEY = "miros_cookie_consent";
@@ -38,6 +39,16 @@ export function MirosCircleClient({ site, circle }: MirosCircleClientProps) {
     <div className="min-h-screen w-full bg-surface-page text-ink-primary">
       <main id="main-content">
         <MirosCircleHeroSection header={site.header} hero={circle.hero} />
+        <Breadcrumb
+          items={
+            circle.breadcrumbs?.length
+              ? circle.breadcrumbs
+              : [
+                  { label: "Home", href: "/" },
+                  { label: "Miros Circle", href: "/miros-circle" },
+                ]
+          }
+        />
         <PropertyStickyNav
           tabs={circle.stickyNav.tabs}
           ctaLabel={circle.stickyNav.ctaLabel}
@@ -56,6 +67,7 @@ export function MirosCircleClient({ site, circle }: MirosCircleClientProps) {
         <PropertyFaqSection
           eyebrow={circle.faq.eyebrow}
           heading={circle.faq.heading}
+          headingTag={circle.faq.headingTag}
           items={circle.faq.items}
         />
         <CircleFinalCtaSection finalInvitation={circle.finalInvitation} />

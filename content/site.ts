@@ -61,7 +61,7 @@ export const siteContent: SiteContent = {
         dropdownTitle: "MORE",
         dropdownItems: [
           {
-            label: "Miros Circle",
+            label: "Miros Club",
             href: "/miros-circle",
             description: "More stays. More privileges. Year after year.",
           },
@@ -97,7 +97,7 @@ export const siteContent: SiteContent = {
         links: [
           { label: "Offers", href: "/offers" },
           { label: "Our Story", href: "/our-story" },
-          { label: "Miros Circle", href: "/miros-circle" },
+          { label: "Miros Club", href: "/miros-circle" },
           { label: "Partner with Us", href: "/contact-us" },
         ],
       },

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { StayPillarsContent } from "@/types/content";
 
 interface StayPillarsSectionProps {
@@ -53,13 +54,17 @@ export function StayPillarsSection({ content }: StayPillarsSectionProps) {
               <p className="font-secondary font-semibold text-[12px] leading-[1.3] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-inverse">
                 {content.eyebrow}
               </p>
-              <h2 className="font-primary font-light text-[38px] leading-[1.1] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-inverse">
+              <CmsHeading
+                as={content.headingTag}
+                defaultAs="h2"
+                className="font-primary font-light text-[38px] leading-[1.1] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-inverse"
+              >
                 {content.headingLines.map((line, idx) => (
                   <span key={idx} className="block">
                     {line}
                   </span>
                 ))}
-              </h2>
+              </CmsHeading>
             </div>
             <p className="max-w-[680px] font-secondary font-normal text-[16px] leading-[1.65] lg:text-lead text-ink-inverse">
               {content.lead}

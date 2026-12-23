@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { PropertyIntroContent } from "@/types/content";
 
 interface PropertyIntroSectionProps {
@@ -14,7 +15,11 @@ export function PropertyIntroSection({ content }: PropertyIntroSectionProps) {
             <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
               {content.eyebrow}
             </p>
-            <h2 className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary">
+            <CmsHeading
+              as={content.headingTag}
+              defaultAs="h2"
+              className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary"
+            >
               <span className="lg:hidden">{content.mobileHeading}</span>
               <span className="hidden lg:block">
                 {content.headingLines.map((line, idx) => (
@@ -23,7 +28,7 @@ export function PropertyIntroSection({ content }: PropertyIntroSectionProps) {
                   </span>
                 ))}
               </span>
-            </h2>
+            </CmsHeading>
           </div>
 
           <p className="font-secondary font-normal text-[16px] leading-[26px] lg:text-lead text-ink-secondary lg:flex-1">

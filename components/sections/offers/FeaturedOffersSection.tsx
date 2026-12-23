@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { CircleIconButton } from "@/components/ui/CircleIconButton";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { OfferDetailedItem, OffersPageContent } from "@/types/content";
 
 interface FeaturedOffersSectionProps {
@@ -35,9 +36,13 @@ export function FeaturedOffersSection({ featured, onSelectOffer }: FeaturedOffer
             <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
               {featured.eyebrow}
             </p>
-            <h2 className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary">
+            <CmsHeading
+              as={featured.headingTag}
+              defaultAs="h2"
+              className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary"
+            >
               {featured.heading}
-            </h2>
+            </CmsHeading>
           </div>
 
           <div className="hidden md:flex items-center gap-space-16 shrink-0">

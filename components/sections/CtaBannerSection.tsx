@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { CtaBannerContent } from "@/types/content";
 
 interface CtaBannerSectionProps {
@@ -35,13 +36,17 @@ export function CtaBannerSection({ content }: CtaBannerSectionProps) {
               {content.eyebrow}
             </p>
           )}
-          <h2 className="font-primary font-light text-[38px] leading-[1.1] md:text-[58px] md:leading-[64px] lg:text-display-2 text-ink-inverse">
+          <CmsHeading
+            as={content.headingTag}
+            defaultAs="h2"
+            className="font-primary font-light text-[38px] leading-[1.1] md:text-[58px] md:leading-[64px] lg:text-display-2 text-ink-inverse"
+          >
             {content.headingLines.map((line, idx) => (
               <span key={idx} className="block">
                 {line}
               </span>
             ))}
-          </h2>
+          </CmsHeading>
         </div>
 
         <div className="flex flex-wrap items-center gap-space-16 lg:gap-space-24">

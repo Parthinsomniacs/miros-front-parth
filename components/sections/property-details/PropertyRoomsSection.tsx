@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { RoomDetailsModal } from "@/components/sections/property-details/RoomDetailsModal";
 import { Button } from "@/components/ui/Button";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { PropertyDetailsPageContent, PropertyRoomItem } from "@/types/content";
 
 interface PropertyRoomsSectionProps {
@@ -23,9 +24,13 @@ export function PropertyRoomsSection({ roomsSection }: PropertyRoomsSectionProps
           <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
             {roomsSection.eyebrow}
           </p>
-          <h2 className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary">
+          <CmsHeading
+            as={roomsSection.headingTag}
+            defaultAs="h2"
+            className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary"
+          >
             {roomsSection.heading}
-          </h2>
+          </CmsHeading>
         </div>
 
         {/* Desktop 3-column grid / Mobile horizontal carousel */}

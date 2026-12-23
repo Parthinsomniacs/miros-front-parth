@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { CircleIconButton } from "@/components/ui/CircleIconButton";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { MirosCirclePageContent } from "@/types/content";
 
 interface CircleDestinationsSectionProps {
@@ -53,9 +54,13 @@ export function CircleDestinationsSection({ destinations }: CircleDestinationsSe
             <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
               {destinations.eyebrow}
             </p>
-            <h2 className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary">
+            <CmsHeading
+              as={destinations.headingTag}
+              defaultAs="h2"
+              className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary"
+            >
               {destinations.heading}
-            </h2>
+            </CmsHeading>
             <p className="font-secondary font-normal text-[16px] leading-[26px] lg:text-[20px] lg:leading-[33px] text-ink-secondary">
               {destinations.description}
             </p>

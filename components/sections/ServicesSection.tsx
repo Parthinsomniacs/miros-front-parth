@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CircleIconButton } from "@/components/ui/CircleIconButton";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { ServicesContent } from "@/types/content";
 
 interface ServicesSectionProps {
@@ -50,9 +51,13 @@ export function ServicesSection({ content }: ServicesSectionProps) {
             <p className="font-secondary font-semibold text-[12px] leading-[1.3] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
               {content.eyebrow}
             </p>
-            <h2 className="font-primary font-light text-[38px] leading-[1.1] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary">
+            <CmsHeading
+              as={content.headingTag}
+              defaultAs="h2"
+              className="font-primary font-light text-[38px] leading-[1.1] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary"
+            >
               {content.heading}
-            </h2>
+            </CmsHeading>
           </div>
           <div className="hidden md:flex items-center gap-space-12 shrink-0">
             <CircleIconButton

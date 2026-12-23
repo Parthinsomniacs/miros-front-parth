@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { HeaderContent, PressMediaHeroContent } from "@/types/content";
 
 interface PressMediaHeroSectionProps {
@@ -34,9 +35,13 @@ export function PressMediaHeroSection({ header, hero }: PressMediaHeroSectionPro
       <SiteHeader content={header} />
 
       <div className="relative z-10 mx-auto w-full max-w-canvas px-space-16 md:px-space-48 xl:px-space-160 pb-space-16 lg:pb-[80px]">
-        <h1 className="font-primary font-light text-[44px] leading-[48px] lg:text-display-2 text-ink-inverse">
+        <CmsHeading
+          as={hero.headingTag}
+          defaultAs="h1"
+          className="font-primary font-light text-[44px] leading-[48px] lg:text-display-2 text-ink-inverse"
+        >
           {hero.title}
-        </h1>
+        </CmsHeading>
       </div>
     </section>
   );

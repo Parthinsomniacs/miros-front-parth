@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { bodoniFont, playfairFont, secondaryFont } from "@/app/fonts";
+import { UtmTracker } from "@/components/analytics/UtmTracker";
 import { getSiteContent } from "@/lib/content";
 import "./globals.css";
 
@@ -58,7 +59,10 @@ export default function RootLayout({
         <link rel="preconnect" href="https://p.typekit.net" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://use.typekit.net/mao3lwd.css" />
       </head>
-      <body className="antialiased font-secondary">{children}</body>
+      <body className="antialiased font-secondary">
+        <UtmTracker />
+        {children}
+      </body>
     </html>
   );
 }

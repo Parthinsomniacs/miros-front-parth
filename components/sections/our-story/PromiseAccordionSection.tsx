@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { PromiseSectionContent } from "@/types/content";
 
 interface PromiseAccordionSectionProps {
@@ -18,7 +19,11 @@ export function PromiseAccordionSection({ content }: PromiseAccordionSectionProp
           <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
             {content.eyebrow}
           </p>
-          <h2 className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary">
+          <CmsHeading
+            as={content.headingTag}
+            defaultAs="h2"
+            className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary"
+          >
             <span className="lg:hidden">{content.mobileHeading}</span>
             <span className="hidden lg:block">
               {content.headingLines.map((line, idx) => (
@@ -27,7 +32,7 @@ export function PromiseAccordionSection({ content }: PromiseAccordionSectionProp
                 </span>
               ))}
             </span>
-          </h2>
+          </CmsHeading>
           {content.subtitle && (
             <p className="font-secondary font-normal text-[16px] leading-[26px] lg:text-lead text-ink-secondary">
               {content.subtitle}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { PropertyDetailsPageContent } from "@/types/content";
 
 interface PropertyCtaSectionProps {
@@ -22,9 +23,13 @@ export function PropertyCtaSection({ ctaBanner }: PropertyCtaSectionProps) {
         <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-inverse">
           {ctaBanner.eyebrow}
         </p>
-        <h2 className="font-primary font-light text-[38px] leading-[42px] md:text-[56px] md:leading-[64px] lg:text-display-2 text-ink-inverse">
+        <CmsHeading
+          as={ctaBanner.headingTag}
+          defaultAs="h2"
+          className="font-primary font-light text-[38px] leading-[42px] md:text-[56px] md:leading-[64px] lg:text-display-2 text-ink-inverse"
+        >
           {ctaBanner.heading}
-        </h2>
+        </CmsHeading>
         <p className="max-w-[505px] font-secondary font-normal text-[16px] leading-[26px] lg:text-[20px] lg:leading-[33px] text-ink-inverse">
           {ctaBanner.description}
         </p>

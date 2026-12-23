@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowRightIcon, CalendarIcon, CloseIcon, ShareIcon } from "@/components/icons";
+import { CmsRichText } from "@/components/ui/CmsRichText";
 import type {
   PressMediaArticleItem,
   PressMediaCategory,
@@ -296,9 +297,7 @@ export function PressMediaFeedSection({ content }: PressMediaFeedSectionProps) {
 
             <div className="mt-space-24 space-y-space-16 font-secondary text-body-md lg:text-body-lg text-ink-secondary">
               <p className="text-ink-primary">{selectedArticle.excerpt}</p>
-              {selectedArticle.fullStory.map((para, idx) => (
-                <p key={idx}>{para}</p>
-              ))}
+              <CmsRichText blocks={selectedArticle.fullStory} />
             </div>
           </div>
         </div>

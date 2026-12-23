@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, CloseIcon } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { MediaAsset, PropertyDetailsPageContent } from "@/types/content";
 
 interface PropertyGallerySectionProps {
@@ -43,9 +44,13 @@ export function PropertyGallerySection({ gallerySection }: PropertyGallerySectio
             {gallerySection.eyebrow}
           </p>
           <div className="flex items-end justify-between gap-space-24">
-            <h2 className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary whitespace-pre-line">
+            <CmsHeading
+              as={gallerySection.headingTag}
+              defaultAs="h2"
+              className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary whitespace-pre-line"
+            >
               {gallerySection.heading}
-            </h2>
+            </CmsHeading>
             <div className="hidden lg:block shrink-0">
               <Button variant="text-link-strong" onClick={() => setLightboxIdx(0)}>
                 {gallerySection.ctaLabel}

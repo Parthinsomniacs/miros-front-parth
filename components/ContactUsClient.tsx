@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { ContactFormSection } from "@/components/sections/contact-us/ContactFormSection";
 import { ContactHeroSection } from "@/components/sections/contact-us/ContactHeroSection";
 import { ContactSidebarSection } from "@/components/sections/contact-us/ContactSidebarSection";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import type { ContactUsPageContent, SiteContent } from "@/types/content";
 
 const COOKIE_STORAGE_KEY = "miros_cookie_consent";
@@ -31,6 +32,16 @@ export function ContactUsClient({ site, contact }: ContactUsClientProps) {
     <div className="min-h-screen w-full bg-surface-page text-ink-primary">
       <main>
         <ContactHeroSection header={site.header} hero={contact.hero} />
+        <Breadcrumb
+          items={
+            contact.breadcrumbs?.length
+              ? contact.breadcrumbs
+              : [
+                  { label: "Home", href: "/" },
+                  { label: "Contact Us", href: "/contact-us" },
+                ]
+          }
+        />
 
         <section
           aria-label="Contact form and details"

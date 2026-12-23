@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { CircleIconButton } from "@/components/ui/CircleIconButton";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { DestinationsSectionContent } from "@/types/content";
 
 interface DestinationsSectionProps {
@@ -86,9 +87,13 @@ export function DestinationsSection({ content }: DestinationsSectionProps) {
           <p className="font-secondary font-semibold text-[12px] leading-[1.3] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
             {content.eyebrow}
           </p>
-          <h2 className="font-primary font-light text-[38px] leading-[1.12] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary">
+          <CmsHeading
+            as={content.headingTag}
+            defaultAs="h2"
+            className="font-primary font-light text-[38px] leading-[1.12] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary"
+          >
             {content.heading}
-          </h2>
+          </CmsHeading>
         </div>
 
         {/* City Tabs + Carousel Controls */}

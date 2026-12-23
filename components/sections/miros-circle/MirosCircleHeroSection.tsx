@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { MembershipCard } from "@/components/sections/miros-circle/MembershipCard";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { HeaderContent, MirosCirclePageContent } from "@/types/content";
 
 interface MirosCircleHeroSectionProps {
@@ -39,9 +40,13 @@ export function MirosCircleHeroSection({ header, hero }: MirosCircleHeroSectionP
 
       <div className="relative z-10 mx-auto flex flex-1 w-full max-w-canvas items-end justify-between px-space-24 md:px-space-48 xl:px-space-160 pb-space-48 lg:pb-[96px]">
         <div className="flex max-w-[588px] flex-col gap-space-12 lg:gap-space-16">
-          <h1 className="font-primary font-light text-[44px] leading-[48px] lg:text-display-2 text-ink-inverse">
+          <CmsHeading
+            as={hero.headingTag}
+            defaultAs="h1"
+            className="font-primary font-light text-[44px] leading-[48px] lg:text-display-2 text-ink-inverse"
+          >
             {hero.title}
-          </h1>
+          </CmsHeading>
           <p className="font-secondary font-normal text-[15px] leading-[23px] lg:text-[20px] lg:leading-[33px] text-ink-inverse">
             {hero.subtitle}
           </p>

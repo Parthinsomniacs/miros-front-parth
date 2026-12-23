@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ChevronDownIcon } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
+import { CmsHeading } from "@/components/ui/CmsHeading";
+import { CustomSelect } from "@/components/ui/CustomSelect";
+import { getStoredUtmParams } from "@/lib/utm";
 import type { MirosCircleJoinContent } from "@/types/content";
 
 interface CircleJoinSectionProps {
@@ -19,6 +21,7 @@ export function CircleJoinSection({ join }: CircleJoinSectionProps) {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const utmParams = getStoredUtmParams();
     const cmsBaseUrl = process.env.NEXT_PUBLIC_CMS_API_URL;
     if (cmsBaseUrl) {
       try {
@@ -31,12 +34,26 @@ export function CircleJoinSection({ join }: CircleJoinSectionProps) {
             mobile,
             email,
             tierInterest: tierInterest || "Not sure yet",
+            ...utmParams,
           }),
         });
       } catch {
         // Fallback silently if CMS endpoint is unreachable
       }
     }
+
+    fetch("/api/inquiries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        source: "miros-circle-membership",
+        fullName,
+        mobile,
+        email,
+        tierInterest: tierInterest || "Not sure yet",
+        ...utmParams,
+      }),
+    }).catch(() => {});
     setSubmitted(true);
     setFullName("");
     setMobile("");
@@ -60,9 +77,13 @@ export function CircleJoinSection({ join }: CircleJoinSectionProps) {
             <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
               {join.eyebrow}
             </p>
-            <h2 className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary whitespace-pre-line">
+            <CmsHeading
+              as={join.headingTag}
+              defaultAs="h2"
+              className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary whitespace-pre-line"
+            >
               {join.heading}
-            </h2>
+            </CmsHeading>
             <p className="font-secondary font-normal text-[16px] leading-[26px] lg:text-lead text-ink-secondary">
               {join.description}
             </p>
@@ -129,24 +150,16 @@ export function CircleJoinSection({ join }: CircleJoinSectionProps) {
                 }}
                 className={inputCls}
               />
-              <div className="relative">
-                <select
-                  aria-label={join.tierPlaceholder}
-                  value={tierInterest}
-                  onChange={(e) => setTierInterest(e.target.value)}
-                  className={`${inputCls} appearance-none pr-space-40 ${
-                    tierInterest === "" ? "text-ink-secondary" : "text-ink-primary"
-                  }`}
-                >
-                  <option value="">{join.tierPlaceholder}</option>
-                  {join.tierOptions.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDownIcon className="pointer-events-none absolute right-space-16 top-1/2 -translate-y-1/2 h-[16px] w-[16px] text-ink-secondary" />
-              </div>
+              <CustomSelect
+                ariaLabel={join.tierPlaceholder}
+                value={tierInterest}
+                placeholder={join.tierPlaceholder}
+                options={join.tierOptions}
+                onChange={setTierInterest}
+                triggerClassName={`${inputCls} border-b border-stroke-divider`}
+                placeholderClassName="text-ink-secondary"
+                iconClassName="text-ink-secondary"
+              />
             </div>
 
             <label className="flex items-start gap-space-12 cursor-pointer">

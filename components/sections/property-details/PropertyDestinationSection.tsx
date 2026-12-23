@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { PropertyDetailsPageContent } from "@/types/content";
 
 interface PropertyDestinationSectionProps {
@@ -16,9 +17,13 @@ export function PropertyDestinationSection({ destinationStory }: PropertyDestina
           <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
             {destinationStory.eyebrow}
           </p>
-          <h2 className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary">
+          <CmsHeading
+            as={destinationStory.headingTag}
+            defaultAs="h2"
+            className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary"
+          >
             {destinationStory.heading}
-          </h2>
+          </CmsHeading>
           <p className="font-secondary font-normal text-[16px] leading-[26px] lg:text-[20px] lg:leading-[33px] text-ink-secondary">
             {destinationStory.description}
           </p>

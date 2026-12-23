@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import type { PropertyFaqItem } from "@/types/content";
+import { CmsHeading } from "@/components/ui/CmsHeading";
+import type { HeadingTag, PropertyFaqItem } from "@/types/content";
 
 interface PropertyFaqSectionProps {
   id?: string;
   eyebrow: string;
   heading: string;
+  headingTag?: HeadingTag;
   items: PropertyFaqItem[];
   scrollMarginClass?: string;
 }
@@ -15,6 +17,7 @@ export function PropertyFaqSection({
   id = "faq",
   eyebrow,
   heading,
+  headingTag,
   items,
   scrollMarginClass = "scroll-mt-[130px]",
 }: PropertyFaqSectionProps) {
@@ -30,9 +33,13 @@ export function PropertyFaqSection({
           <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
             {eyebrow}
           </p>
-          <h2 className="font-primary font-light text-[38px] leading-[42px] lg:text-[48px] lg:leading-[55px] text-ink-primary">
+          <CmsHeading
+            as={headingTag}
+            defaultAs="h2"
+            className="font-primary font-light text-[38px] leading-[42px] lg:text-[48px] lg:leading-[55px] text-ink-primary"
+          >
             {heading}
-          </h2>
+          </CmsHeading>
         </div>
 
         <div className="flex flex-1 flex-col divide-y divide-stroke-divider border-t border-b border-stroke-divider">

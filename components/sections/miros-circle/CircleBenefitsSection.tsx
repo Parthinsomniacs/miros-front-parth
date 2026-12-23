@@ -11,6 +11,7 @@ import {
 } from "@/components/icons";
 import { MembershipCard } from "@/components/sections/miros-circle/MembershipCard";
 import { Button } from "@/components/ui/Button";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type {
   MirosCirclePageContent,
   MirosCircleTierBenefitRow,
@@ -109,9 +110,13 @@ export function CircleBenefitsSection({ benefits, onSelectTier }: CircleBenefits
             <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
               {benefits.eyebrow}
             </p>
-            <h2 className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary">
+            <CmsHeading
+              as={benefits.headingTag}
+              defaultAs="h2"
+              className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary"
+            >
               {benefits.heading}
-            </h2>
+            </CmsHeading>
           </div>
 
           <p className="max-w-[600px] font-secondary font-normal text-[16px] leading-[26px] lg:text-[20px] lg:leading-[33px] text-ink-secondary">

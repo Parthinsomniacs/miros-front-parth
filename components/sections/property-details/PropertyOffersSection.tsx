@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { PropertyDetailsPageContent } from "@/types/content";
 
 interface PropertyOffersSectionProps {
@@ -16,13 +17,17 @@ export function PropertyOffersSection({ offersSection }: PropertyOffersSectionPr
             <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
               {offersSection.eyebrow}
             </p>
-            <h2 className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary">
+            <CmsHeading
+              as={offersSection.headingTag}
+              defaultAs="h2"
+              className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary"
+            >
               {offersSection.headingLines.map((line, idx) => (
                 <span key={idx} className="block">
                   {line}
                 </span>
               ))}
-            </h2>
+            </CmsHeading>
             <p className="font-secondary font-normal text-[16px] leading-[26px] lg:text-[18px] lg:leading-[32px] text-ink-secondary">
               {offersSection.description}
             </p>

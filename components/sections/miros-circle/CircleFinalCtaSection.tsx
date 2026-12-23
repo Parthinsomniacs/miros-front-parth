@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { MirosCirclePageContent } from "@/types/content";
 
 interface CircleFinalCtaSectionProps {
@@ -22,9 +23,13 @@ export function CircleFinalCtaSection({ finalInvitation }: CircleFinalCtaSection
         <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-inverse">
           {finalInvitation.eyebrow}
         </p>
-        <h2 className="font-primary font-light text-[36px] leading-[42px] md:text-[56px] md:leading-[64px] lg:text-display-2 text-ink-inverse">
+        <CmsHeading
+          as={finalInvitation.headingTag}
+          defaultAs="h2"
+          className="font-primary font-light text-[36px] leading-[42px] md:text-[56px] md:leading-[64px] lg:text-display-2 text-ink-inverse"
+        >
           {finalInvitation.heading}
-        </h2>
+        </CmsHeading>
         <div className="pt-space-8">
           <Button variant="outline-light" href="#enquire" className="w-[210px]">
             {finalInvitation.ctaLabel}

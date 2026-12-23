@@ -2,6 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
+import { CmsHeading } from "@/components/ui/CmsHeading";
+import { getStoredUtmParams } from "@/lib/utm";
 import type { ContactFormContent, ContactFormFieldConfig } from "@/types/content";
 
 interface ContactFormSectionProps {
@@ -72,18 +74,29 @@ export function ContactFormSection({ content }: ContactFormSectionProps) {
       return;
     }
 
+    const utmParams = getStoredUtmParams();
     const cmsBaseUrl = process.env.NEXT_PUBLIC_CMS_API_URL;
     if (cmsBaseUrl) {
       try {
         await fetch(`${cmsBaseUrl.replace(/\/$/, "")}/contact-inquiries`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(values),
+          body: JSON.stringify({ ...values, ...utmParams }),
         });
       } catch {
         // Fallback silently if CMS endpoint is unreachable
       }
     }
+
+    fetch("/api/inquiries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        source: "contact-us-form",
+        ...values,
+        ...utmParams,
+      }),
+    }).catch(() => {});
 
     setErrors({});
     setSubmitted(true);
@@ -155,9 +168,13 @@ export function ContactFormSection({ content }: ContactFormSectionProps) {
         <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
           {content.eyebrow}
         </p>
-        <h2 className="font-primary font-light text-[32px] leading-[37px] lg:text-h2 text-ink-primary">
+        <CmsHeading
+          as={content.headingTag}
+          defaultAs="h2"
+          className="font-primary font-light text-[32px] leading-[37px] lg:text-h2 text-ink-primary"
+        >
           {content.heading}
-        </h2>
+        </CmsHeading>
       </div>
 
       <form

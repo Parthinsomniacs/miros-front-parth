@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { OriginStoryContent } from "@/types/content";
 
 interface OriginStorySectionProps {
@@ -17,9 +18,13 @@ export function OriginStorySection({ content }: OriginStorySectionProps) {
             <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
               {content.eyebrow}
             </p>
-            <h2 className="font-primary font-light text-[38px] leading-[42px] md:text-[64px] md:leading-[70px] xl:text-[96px] xl:leading-[102px] text-ink-primary">
+            <CmsHeading
+              as={content.headingTag}
+              defaultAs="h2"
+              className="font-primary font-light text-[38px] leading-[42px] md:text-[64px] md:leading-[70px] xl:text-[96px] xl:leading-[102px] text-ink-primary"
+            >
               {content.headline}
-            </h2>
+            </CmsHeading>
           </div>
 
           <div className="flex flex-col gap-space-12 lg:gap-space-16">

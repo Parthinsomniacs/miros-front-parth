@@ -3,6 +3,8 @@ import { getAllProperties, getJournalContent } from "@/lib/content";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://miroshospitality.com";
 
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [journal, properties] = await Promise.all([getJournalContent(), getAllProperties()]);
   const postSlugs = Array.from(

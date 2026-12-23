@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { PropertyDetailsPageContent, PropertyExperienceCard } from "@/types/content";
 
 interface PropertyExperiencesSectionProps {
@@ -28,16 +29,16 @@ function ExperienceTile({
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"
       />
       <div className="relative z-10 flex h-full flex-col justify-end gap-[8px] p-space-32">
-        <p className="font-secondary font-semibold text-[12px] tracking-[1.8px] uppercase text-ink-inverse/85">
+        <p className="font-secondary font-semibold text-[12px] tracking-[1.8px] uppercase text-ink-inverse">
           {card.eyebrow}
         </p>
         <h3 className="font-primary font-normal text-[36px] leading-[40px] text-ink-inverse">
           {card.title}
         </h3>
-        <p className="font-secondary font-normal text-[18px] leading-[32px] text-ink-inverse/90">
+        <p className="font-secondary font-normal text-[18px] leading-[32px] text-ink-inverse">
           {card.description}
         </p>
       </div>
@@ -72,10 +73,14 @@ export function PropertyExperiencesSection({
             <span className="lg:hidden">{experiencesSection.mobileEyebrow}</span>
             <span className="hidden lg:inline">{experiencesSection.eyebrow}</span>
           </p>
-          <h2 className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary">
+          <CmsHeading
+            as={experiencesSection.headingTag}
+            defaultAs="h2"
+            className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary"
+          >
             <span className="lg:hidden">{experiencesSection.mobileHeading}</span>
             <span className="hidden lg:inline">{experiencesSection.heading}</span>
-          </h2>
+          </CmsHeading>
         </div>
 
         {/* Desktop Asymmetric Mosaic */}
@@ -140,7 +145,7 @@ export function PropertyExperiencesSection({
                     <h3 className="font-primary font-normal text-[28px] leading-[1.12] text-ink-inverse">
                       {card.title}
                     </h3>
-                    <p className="font-secondary font-normal text-[14px] leading-[1.5] text-ink-inverse/90">
+                    <p className="font-secondary font-normal text-[14px] leading-[1.5] text-ink-inverse">
                       {card.description}
                     </p>
                   </div>

@@ -14,6 +14,7 @@ import { PropertyLocationSection } from "@/components/sections/property-details/
 import { PropertyOffersSection } from "@/components/sections/property-details/PropertyOffersSection";
 import { PropertyRoomsSection } from "@/components/sections/property-details/PropertyRoomsSection";
 import { PropertyStickyNav } from "@/components/sections/property-details/PropertyStickyNav";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import type { PropertyDetailsPageContent, SiteContent } from "@/types/content";
 
 const COOKIE_STORAGE_KEY = "miros_cookie_consent";
@@ -43,6 +44,16 @@ export function PropertyDetailsClient({ site, property }: PropertyDetailsClientP
           hero={property.hero}
           bookingBar={property.bookingBar}
         />
+        <Breadcrumb
+          items={
+            property.breadcrumbs?.length
+              ? property.breadcrumbs
+              : [
+                  { label: "Home", href: "/" },
+                  { label: property.hero.propertyName, href: `/properties/${property.slug}` },
+                ]
+          }
+        />
         <PropertyStickyNav tabs={property.sectionTabs} />
         <PropertyIntroSection intro={property.intro} />
         <PropertyRoomsSection roomsSection={property.roomsSection} />
@@ -54,6 +65,7 @@ export function PropertyDetailsClient({ site, property }: PropertyDetailsClientP
         <PropertyFaqSection
           eyebrow={property.faqSection.eyebrow}
           heading={property.faqSection.heading}
+          headingTag={property.faqSection.headingTag}
           items={property.faqSection.items}
         />
         <PropertyCtaSection ctaBanner={property.ctaBanner} />

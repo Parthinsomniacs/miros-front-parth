@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
+import type { HeadingTag } from "@/types/content";
 
 interface SectionHeaderProps {
   eyebrow: string;
   heading: string | string[];
+  headingAs?: HeadingTag;
   tone?: "dark" | "light";
   rightSlot?: ReactNode;
   className?: string;
@@ -13,6 +15,7 @@ interface SectionHeaderProps {
 export function SectionHeader({
   eyebrow,
   heading,
+  headingAs = "h2",
   tone = "dark",
   rightSlot,
   className = "",
@@ -22,6 +25,7 @@ export function SectionHeader({
   const eyebrowColor = tone === "light" ? "text-ink-inverse" : "text-ink-accent";
   const headingColor = tone === "light" ? "text-ink-inverse" : "text-ink-primary";
   const lines = Array.isArray(heading) ? heading : [heading];
+  const Heading = headingAs;
 
   return (
     <div
@@ -31,13 +35,13 @@ export function SectionHeader({
         <p className={`font-secondary font-semibold uppercase ${eyebrowClassName} ${eyebrowColor}`}>
           {eyebrow}
         </p>
-        <h2 className={`font-primary font-light ${headingClassName} ${headingColor}`}>
+        <Heading className={`font-primary font-light ${headingClassName} ${headingColor}`}>
           {lines.map((line, idx) => (
             <span key={idx} className="block">
               {line}
             </span>
           ))}
-        </h2>
+        </Heading>
       </div>
       {rightSlot && <div className="shrink-0">{rightSlot}</div>}
     </div>

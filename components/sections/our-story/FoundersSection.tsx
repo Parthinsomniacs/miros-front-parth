@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { FoundersSectionContent } from "@/types/content";
 
 interface FoundersSectionProps {
@@ -13,9 +14,13 @@ export function FoundersSection({ content }: FoundersSectionProps) {
           <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
             {content.eyebrow}
           </p>
-          <h2 className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary">
+          <CmsHeading
+            as={content.headingTag}
+            defaultAs="h2"
+            className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary"
+          >
             {content.heading}
-          </h2>
+          </CmsHeading>
         </div>
 
         <div className="flex flex-col gap-space-64 lg:gap-[96px]">

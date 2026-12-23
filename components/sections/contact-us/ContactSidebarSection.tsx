@@ -2,6 +2,7 @@
 
 import { Fragment, useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { MailIcon, MapPinIcon, PhoneIcon } from "@/components/icons";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { ContactSidebarContent, ContactTabPanel } from "@/types/content";
 
 interface ContactSidebarSectionProps {
@@ -62,9 +63,13 @@ export function ContactSidebarSection({ content }: ContactSidebarSectionProps) {
         <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
           {content.eyebrow}
         </p>
-        <h2 className="font-primary font-light text-[32px] leading-[37px] lg:text-h2 text-ink-primary">
+        <CmsHeading
+          as={content.headingTag}
+          defaultAs="h2"
+          className="font-primary font-light text-[32px] leading-[37px] lg:text-h2 text-ink-primary"
+        >
           {content.heading}
-        </h2>
+        </CmsHeading>
       </div>
 
       <div className="flex flex-col gap-space-40 lg:gap-[44px]">

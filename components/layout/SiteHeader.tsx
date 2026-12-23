@@ -204,25 +204,29 @@ export function SiteHeader({ content, tone = "inverse" }: SiteHeaderProps) {
           </ul>
         </nav>
 
-        <div className="hidden lg:flex shrink-0 w-[210px]">
-          <Button
-            variant={isDark ? "outline-dark" : "outline-light"}
-            href={content.cta.href}
-            className="w-full"
-          >
-            {content.cta.label}
-          </Button>
-        </div>
+        {content.cta.show !== false && (
+          <div className="hidden lg:flex shrink-0 w-[210px]">
+            <Button
+              variant={isDark ? "outline-dark" : "outline-light"}
+              href={content.cta.href}
+              className="w-full"
+            >
+              {content.cta.label}
+            </Button>
+          </div>
+        )}
 
         {/* Mobile & Tablet menu toggle (inferred for <1024px) */}
         <div className="flex lg:hidden items-center gap-space-12">
-          <Button
-            variant={isDark ? "outline-dark" : "outline-light"}
-            href={content.cta.href}
-            className="!h-[40px] !px-space-16 text-body-sm hidden sm:inline-flex"
-          >
-            {content.cta.label}
-          </Button>
+          {content.cta.show !== false && (
+            <Button
+              variant={isDark ? "outline-dark" : "outline-light"}
+              href={content.cta.href}
+              className="!h-[40px] !px-space-16 text-body-sm hidden sm:inline-flex"
+            >
+              {content.cta.label}
+            </Button>
+          )}
           <button
             type="button"
             aria-label={mobileDrawerOpen ? "Close menu" : "Open menu"}
@@ -316,16 +320,18 @@ export function SiteHeader({ content, tone = "inverse" }: SiteHeaderProps) {
             </ul>
           </nav>
 
-          <div className="p-space-20 border-t border-stroke-inverse-subtle">
-            <Button
-              variant="outline-light"
-              href={content.cta.href}
-              onClick={() => setMobileDrawerOpen(false)}
-              className="w-full"
-            >
-              {content.cta.label}
-            </Button>
-          </div>
+          {content.cta.show !== false && (
+            <div className="p-space-20 border-t border-stroke-inverse-subtle">
+              <Button
+                variant="outline-light"
+                href={content.cta.href}
+                onClick={() => setMobileDrawerOpen(false)}
+                className="w-full"
+              >
+                {content.cta.label}
+              </Button>
+            </div>
+          )}
         </div>
       )}
     </header>

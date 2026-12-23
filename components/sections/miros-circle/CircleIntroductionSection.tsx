@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { MirosCirclePageContent } from "@/types/content";
 
 interface CircleIntroductionSectionProps {
@@ -17,9 +18,13 @@ export function CircleIntroductionSection({ introduction }: CircleIntroductionSe
             <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
               {introduction.eyebrow}
             </p>
-            <h2 className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary">
+            <CmsHeading
+              as={introduction.headingTag}
+              defaultAs="h2"
+              className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary"
+            >
               {introduction.heading}
-            </h2>
+            </CmsHeading>
           </div>
 
           <div className="flex flex-1 flex-col gap-space-16 lg:gap-space-24">

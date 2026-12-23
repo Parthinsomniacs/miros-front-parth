@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HomePageClient } from "@/components/HomePageClient";
+import { PageSchemaScript } from "@/components/ui/PageSchemaScript";
 import { getHomePageContent, getSeoMetadata, getSiteContent } from "@/lib/content";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -10,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: seo.description,
     keywords: seo.keywords,
     alternates: {
-      canonical: "/",
+      canonical: seo.canonicalUrl || "/",
     },
     openGraph: {
       title: seo.title,
@@ -31,5 +32,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const [site, home] = await Promise.all([getSiteContent(), getHomePageContent()]);
 
-  return <HomePageClient site={site} home={home} />;
+  return (
+    <>
+      <PageSchemaScript schema={home.seo.pageSchema} />
+      <HomePageClient site={site} home={home} />
+    </>
+  );
 }

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { getStoredUtmParams } from "@/lib/utm";
 import {
   AirConditioningIcon,
   BalconyIcon,
@@ -228,9 +229,44 @@ export function RoomDetailsModal({ room, onClose }: RoomDetailsModalProps) {
                 </div>
               </div>
 
-              <Button variant="primary" onClick={() => setBookedConfirm(true)} className="shrink-0">
-                {bookedConfirm ? "Request Noted" : "Continue booking"}
-              </Button>
+              {room.showModalCta !== false && (
+                <Button
+                  variant="primary"
+                  onClick={() => {
+                    fetch("/api/inquiries", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({
+                        source: "room-details-modal",
+                        room: room.name,
+                        price: `${room.price} ${room.modalRateUnit}`,
+                        targetUrl: room.modalCtaUrl || "",
+                        ...getStoredUtmParams(),
+                      }),
+                    }).catch(() => {});
+
+                    const externalUrl = room.modalCtaUrl?.trim();
+                    if (
+                      externalUrl &&
+                      (externalUrl.startsWith("https://") ||
+                        externalUrl.startsWith("http://") ||
+                        externalUrl.startsWith("/"))
+                    ) {
+                      if (externalUrl.startsWith("/")) {
+                        window.location.href = externalUrl;
+                      } else {
+                        window.open(externalUrl, "_blank", "noopener,noreferrer");
+                      }
+                      return;
+                    }
+
+                    setBookedConfirm(true);
+                  }}
+                  className="shrink-0"
+                >
+                  {bookedConfirm ? "Request Noted" : room.modalCtaLabel || "Continue booking"}
+                </Button>
+              )}
             </div>
           </div>
         </div>

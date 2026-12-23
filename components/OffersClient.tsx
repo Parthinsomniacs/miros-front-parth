@@ -8,6 +8,7 @@ import { FeaturedOffersSection } from "@/components/sections/offers/FeaturedOffe
 import { OfferDetailsModal } from "@/components/sections/offers/OfferDetailsModal";
 import { OffersHelpStripSection } from "@/components/sections/offers/OffersHelpStripSection";
 import { OffersHeroSection } from "@/components/sections/offers/OffersHeroSection";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import type { OfferDetailedItem, OffersPageContent, SiteContent } from "@/types/content";
 
 const COOKIE_STORAGE_KEY = "miros_cookie_consent";
@@ -34,6 +35,16 @@ export function OffersClient({ site, offers }: OffersClientProps) {
     <div className="min-h-screen w-full bg-surface-page text-ink-primary">
       <main id="main-content">
         <OffersHeroSection header={site.header} hero={offers.hero} />
+        <Breadcrumb
+          items={
+            offers.breadcrumbs?.length
+              ? offers.breadcrumbs
+              : [
+                  { label: "Home", href: "/" },
+                  { label: "Offers", href: "/offers" },
+                ]
+          }
+        />
         <FeaturedOffersSection
           featured={offers.featured}
           onSelectOffer={(offer) => setSelectedOffer(offer)}

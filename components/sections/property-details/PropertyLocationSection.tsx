@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { GooglePropertyMap } from "@/components/sections/property-details/GooglePropertyMap";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { PropertyDetailsPageContent } from "@/types/content";
 
 interface PropertyLocationSectionProps {
@@ -17,14 +19,26 @@ export function PropertyLocationSection({ locationSection }: PropertyLocationSec
           <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] uppercase text-ink-accent">
             {locationSection.eyebrow}
           </p>
-          <h2 className="font-primary font-light text-[32px] leading-[37px] text-ink-primary">
+          <CmsHeading
+            as={locationSection.headingTag}
+            defaultAs="h2"
+            className="font-primary font-light text-[32px] leading-[37px] text-ink-primary"
+          >
             {locationSection.heading}
-          </h2>
+          </CmsHeading>
         </div>
 
-        {/* Left Illustrative Map Canvas */}
+        {/* Left Map Canvas (Live Google Map when lat/long set, otherwise illustrative image) */}
         <div className="relative h-[256px] sm:h-[400px] lg:h-[600px] w-full lg:w-[820px] shrink-0 overflow-hidden bg-[#e8e0d0]">
-          <Image
+          {locationSection.latitude != null && locationSection.longitude != null ? (
+            <GooglePropertyMap
+              latitude={locationSection.latitude}
+              longitude={locationSection.longitude}
+              markerLabel={locationSection.markerLabel}
+            />
+          ) : (
+            <>
+              <Image
             src={locationSection.mapImage.src}
             alt={locationSection.mapImage.alt}
             fill
@@ -95,6 +109,8 @@ export function PropertyLocationSection({ locationSection }: PropertyLocationSec
               N
             </span>
           </div>
+            </>
+          )}
         </div>
 
         {/* Right How to Reach Details */}
@@ -103,9 +119,13 @@ export function PropertyLocationSection({ locationSection }: PropertyLocationSec
             <p className="font-secondary font-semibold text-eyebrow uppercase text-ink-accent">
               {locationSection.eyebrow}
             </p>
-            <h2 className="font-primary font-light text-h1 text-ink-primary">
+            <CmsHeading
+              as={locationSection.headingTag}
+              defaultAs="h2"
+              className="font-primary font-light text-h1 text-ink-primary"
+            >
               {locationSection.heading}
-            </h2>
+            </CmsHeading>
           </div>
 
           <div className="flex flex-col divide-y divide-stroke-divider border-t border-b border-stroke-divider">

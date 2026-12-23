@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDownIcon } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
+import { CmsHeading } from "@/components/ui/CmsHeading";
+import { CustomSelect } from "@/components/ui/CustomSelect";
+import { getStoredUtmParams } from "@/lib/utm";
 import type { MirosCirclePageContent } from "@/types/content";
 
 interface CircleHowToBookSectionProps {
@@ -39,6 +41,7 @@ export function CircleHowToBookSection({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    const utmParams = getStoredUtmParams();
     const cmsBaseUrl = process.env.NEXT_PUBLIC_CMS_API_URL;
     if (cmsBaseUrl) {
       try {
@@ -55,12 +58,31 @@ export function CircleHowToBookSection({
             guests,
             circleCode,
             tierInterest: selectedTierNote || "",
+            ...utmParams,
           }),
         });
       } catch {
         // Fallback silently if CMS endpoint is unreachable
       }
     }
+
+    fetch("/api/inquiries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        source: "miros-circle-booking",
+        fullName,
+        mobile,
+        project,
+        destination,
+        checkIn,
+        checkOut,
+        guests,
+        circleCode,
+        tierInterest: selectedTierNote || "",
+        ...utmParams,
+      }),
+    }).catch(() => {});
     setSubmitted(true);
   }
 
@@ -79,9 +101,13 @@ export function CircleHowToBookSection({
             <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-inverse">
               {howToBook.eyebrow}
             </p>
-            <h2 className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-inverse">
+            <CmsHeading
+              as={howToBook.headingTag}
+              defaultAs="h2"
+              className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-inverse"
+            >
               {howToBook.heading}
-            </h2>
+            </CmsHeading>
           </div>
 
           <div className="flex flex-col">
@@ -162,25 +188,16 @@ export function CircleHowToBookSection({
                 className={inputCls}
               />
 
-              <div className="relative">
-                <select
-                  required
-                  aria-label={form.destinationPlaceholder}
-                  value={destination}
-                  onChange={(e) => setDestination(e.target.value)}
-                  className={`${inputCls} appearance-none pr-space-40 ${
-                    destination === "" ? "text-ink-secondary" : "text-ink-primary"
-                  }`}
-                >
-                  <option value="">{form.destinationPlaceholder}</option>
-                  {form.destinationOptions.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDownIcon className="pointer-events-none absolute right-space-16 top-1/2 -translate-y-1/2 h-[16px] w-[16px] text-ink-secondary" />
-              </div>
+              <CustomSelect
+                ariaLabel={form.destinationPlaceholder}
+                value={destination}
+                placeholder={form.destinationPlaceholder}
+                options={form.destinationOptions}
+                onChange={setDestination}
+                triggerClassName={`${inputCls} border-b border-stroke-divider`}
+                placeholderClassName="text-ink-secondary"
+                iconClassName="text-ink-secondary"
+              />
 
               <input
                 type={checkIn ? "date" : "text"}
@@ -208,24 +225,16 @@ export function CircleHowToBookSection({
                 className={inputCls}
               />
 
-              <div className="relative">
-                <select
-                  aria-label={form.guestsPlaceholder}
-                  value={guests}
-                  onChange={(e) => setGuests(e.target.value)}
-                  className={`${inputCls} appearance-none pr-space-40 ${
-                    guests === "" ? "text-ink-secondary" : "text-ink-primary"
-                  }`}
-                >
-                  <option value="">{form.guestsPlaceholder}</option>
-                  {form.guestsOptions.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDownIcon className="pointer-events-none absolute right-space-16 top-1/2 -translate-y-1/2 h-[16px] w-[16px] text-ink-secondary" />
-              </div>
+              <CustomSelect
+                ariaLabel={form.guestsPlaceholder}
+                value={guests}
+                placeholder={form.guestsPlaceholder}
+                options={form.guestsOptions}
+                onChange={setGuests}
+                triggerClassName={`${inputCls} border-b border-stroke-divider`}
+                placeholderClassName="text-ink-secondary"
+                iconClassName="text-ink-secondary"
+              />
 
               <input
                 type="text"

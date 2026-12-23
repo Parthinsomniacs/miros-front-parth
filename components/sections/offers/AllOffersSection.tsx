@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronDownIcon, MapPinIcon } from "@/components/icons";
+import { MapPinIcon } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
+import { CmsHeading } from "@/components/ui/CmsHeading";
+import { CustomSelect } from "@/components/ui/CustomSelect";
 import type { OfferCategoryTab, OfferDetailedItem, OffersPageContent } from "@/types/content";
 
 interface AllOffersSectionProps {
@@ -68,9 +70,13 @@ export function AllOffersSection({ allOffers, onSelectOffer }: AllOffersSectionP
           <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
             {allOffers.eyebrow}
           </p>
-          <h2 className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary">
+          <CmsHeading
+            as={allOffers.headingTag}
+            defaultAs="h2"
+            className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary"
+          >
             {allOffers.heading}
-          </h2>
+          </CmsHeading>
         </div>
 
         {/* Category Tabs + Hotel Filter */}
@@ -109,29 +115,22 @@ export function AllOffersSection({ allOffers, onSelectOffer }: AllOffersSectionP
             />
           </div>
 
-          <label className="flex w-full lg:w-[320px] shrink-0 flex-col gap-space-8 lg:pb-space-8">
+          <div className="flex w-full lg:w-[320px] shrink-0 flex-col gap-space-8 lg:pb-space-8">
             <span className="font-secondary font-semibold text-[12px] tracking-[1.2px] uppercase text-ink-primary">
               {allOffers.hotelFilterLabel}
             </span>
-            <div className="relative flex h-[48px] items-center bg-surface-page px-space-16 border border-stroke-divider">
-              <select
-                aria-label={allOffers.hotelFilterLabel}
-                value={selectedHotel}
-                onChange={(e) => {
-                  setSelectedHotel(e.target.value);
-                  setVisibleCount(3);
-                }}
-                className="w-full appearance-none bg-transparent pr-space-24 font-secondary text-[15px] text-ink-primary focus:outline-none"
-              >
-                {hotelOptions.map((hotel) => (
-                  <option key={hotel} value={hotel}>
-                    {hotel}
-                  </option>
-                ))}
-              </select>
-              <ChevronDownIcon className="pointer-events-none absolute right-space-16 h-[16px] w-[16px] text-ink-secondary" />
-            </div>
-          </label>
+            <CustomSelect
+              ariaLabel={allOffers.hotelFilterLabel}
+              value={selectedHotel}
+              options={hotelOptions}
+              onChange={(next) => {
+                setSelectedHotel(next);
+                setVisibleCount(3);
+              }}
+              triggerClassName="h-[48px] bg-surface-page px-space-16 border border-stroke-divider"
+              iconClassName="text-ink-secondary"
+            />
+          </div>
         </div>
 
         <p className="font-secondary text-[14px] lg:text-body-md text-ink-secondary">

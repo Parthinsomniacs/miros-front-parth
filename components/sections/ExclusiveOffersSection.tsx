@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { CircleIconButton } from "@/components/ui/CircleIconButton";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { OffersContent } from "@/types/content";
 
 interface ExclusiveOffersSectionProps {
@@ -50,13 +51,17 @@ export function ExclusiveOffersSection({ content }: ExclusiveOffersSectionProps)
           <p className="font-secondary font-semibold text-[12px] leading-none tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
             {content.eyebrow}
           </p>
-          <h2 className="font-primary font-light text-[38px] leading-[1.1] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary">
+          <CmsHeading
+            as={content.headingTag}
+            defaultAs="h2"
+            className="font-primary font-light text-[38px] leading-[1.1] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary"
+          >
             {content.headingLines.map((line, idx) => (
               <span key={idx} className="block">
                 {line}
               </span>
             ))}
-          </h2>
+          </CmsHeading>
           <p className="font-secondary font-normal text-[16px] leading-[1.55] lg:text-body-lg text-ink-secondary">
             {content.description}
           </p>

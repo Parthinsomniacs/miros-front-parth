@@ -1,3 +1,10 @@
+export type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p";
+
+export interface BreadcrumbItem {
+  label: string;
+  href: string;
+}
+
 export interface MediaAsset {
   src: string;
   alt: string;
@@ -26,6 +33,7 @@ export interface HeaderContent {
   cta: {
     label: string;
     href: string;
+    show?: boolean;
   };
 }
 
@@ -63,6 +71,8 @@ export interface SeoContent {
   siteName: string;
   ogImage: string;
   keywords: string[];
+  canonicalUrl?: string;
+  pageSchema?: Record<string, unknown> | unknown[] | null;
 }
 
 export interface SiteContent {
@@ -82,13 +92,17 @@ export interface BookingFieldConfig {
 }
 
 export interface HeroContent {
+  headingTag?: HeadingTag;
   titleLines: string[];
   isPlaceholderTitle?: boolean;
   backgroundImage: MediaAsset;
   overlayImage: MediaAsset;
   bookingSearch: {
     fields: BookingFieldConfig[];
+    propertiesByDestination?: Record<string, string[]>;
+    propertySlugMap?: Record<string, string>;
     submitLabel: string;
+    showCta?: boolean;
   };
 }
 
@@ -104,6 +118,7 @@ export interface PropertyCardItem {
 
 export interface DestinationsSectionContent {
   eyebrow: string;
+  headingTag?: HeadingTag;
   heading: string;
   tabs: string[];
   properties: PropertyCardItem[];
@@ -118,6 +133,7 @@ export interface StayPillarItem {
 
 export interface StayPillarsContent {
   eyebrow: string;
+  headingTag?: HeadingTag;
   headingLines: string[];
   lead: string;
   circleVector: MediaAsset;
@@ -133,6 +149,7 @@ export interface ServiceCardItem {
 
 export interface ServicesContent {
   eyebrow: string;
+  headingTag?: HeadingTag;
   heading: string;
   cards: ServiceCardItem[];
 }
@@ -148,6 +165,7 @@ export interface ExperienceCardItem {
 
 export interface ExperiencesContent {
   eyebrow: string;
+  headingTag?: HeadingTag;
   heading: string;
   ctaLabel: string;
   ctaHref: string;
@@ -164,6 +182,7 @@ export interface ReelCardItem {
 
 export interface ReelsContent {
   eyebrow: string;
+  headingTag?: HeadingTag;
   heading: string;
   cards: ReelCardItem[];
 }
@@ -182,6 +201,7 @@ export interface OfferCardItem {
 
 export interface OffersContent {
   eyebrow: string;
+  headingTag?: HeadingTag;
   headingLines: string[];
   description: string;
   cards: OfferCardItem[];
@@ -213,6 +233,7 @@ export interface PressTickerContent {
 
 export interface CtaBannerContent {
   eyebrow?: string;
+  headingTag?: HeadingTag;
   headingLines: string[];
   ctaLabel: string;
   ctaHref: string;
@@ -236,6 +257,7 @@ export interface HomePageContent {
 }
 
 export interface OurStoryHeroContent {
+  headingTag?: HeadingTag;
   title: string;
   backgroundImage: MediaAsset;
   overlayImage: MediaAsset;
@@ -243,6 +265,7 @@ export interface OurStoryHeroContent {
 
 export interface OriginStoryContent {
   eyebrow: string;
+  headingTag?: HeadingTag;
   headline: string;
   statement: string;
   body: string;
@@ -259,6 +282,7 @@ export interface PromiseAccordionItem {
 
 export interface PromiseSectionContent {
   eyebrow: string;
+  headingTag?: HeadingTag;
   headingLines: string[];
   mobileHeading: string;
   subtitle?: string;
@@ -277,18 +301,21 @@ export interface FounderItem {
 
 export interface FoundersSectionContent {
   eyebrow: string;
+  headingTag?: HeadingTag;
   heading: string;
   founders: FounderItem[];
 }
 
 export interface IslandsSectionContent {
   eyebrow: string;
+  headingTag?: HeadingTag;
   heading: string;
   cards: PropertyCardItem[];
 }
 
 export interface PropertyIntroContent {
   eyebrow: string;
+  headingTag?: HeadingTag;
   headingLines: string[];
   mobileHeading: string;
   description: string;
@@ -298,12 +325,14 @@ export interface PropertyIntroContent {
 
 export interface OurStoryBeginningContent {
   eyebrow: string;
+  headingTag?: HeadingTag;
   headingLines: string[];
   description: string;
 }
 
 export interface OurStoryPageContent {
   seo: SeoContent;
+  breadcrumbs?: BreadcrumbItem[];
   hero: OurStoryHeroContent;
   beginning?: OurStoryBeginningContent;
   originStory: OriginStoryContent;
@@ -315,6 +344,7 @@ export interface OurStoryPageContent {
 }
 
 export interface ContactUsHeroContent {
+  headingTag?: HeadingTag;
   title: string;
   backgroundImage: MediaAsset;
   overlayImage: MediaAsset;
@@ -330,6 +360,7 @@ export interface ContactFormFieldConfig {
 
 export interface ContactFormContent {
   eyebrow: string;
+  headingTag?: HeadingTag;
   heading: string;
   fields: ContactFormFieldConfig[];
   submitLabel: string;
@@ -354,6 +385,7 @@ export interface ContactTabPanel {
 
 export interface ContactSidebarContent {
   eyebrow: string;
+  headingTag?: HeadingTag;
   heading: string;
   office: {
     title: string;
@@ -364,6 +396,7 @@ export interface ContactSidebarContent {
 
 export interface ContactUsPageContent {
   seo: SeoContent;
+  breadcrumbs?: BreadcrumbItem[];
   hero: ContactUsHeroContent;
   form: ContactFormContent;
   sidebar: ContactSidebarContent;
@@ -375,6 +408,8 @@ export type LegalPageSlug =
 export interface LegalPageContent {
   slug: LegalPageSlug;
   seo: SeoContent;
+  breadcrumbs?: BreadcrumbItem[];
+  headingTag?: HeadingTag;
   title: string;
   paragraphs: string[];
   desktopCopyMaxWidth?: "narrow" | "wide";
@@ -395,6 +430,7 @@ export interface PressMediaArticleItem {
 }
 
 export interface PressMediaHeroContent {
+  headingTag?: HeadingTag;
   title: string;
   backgroundImage: MediaAsset;
   overlayImage: MediaAsset;
@@ -402,6 +438,7 @@ export interface PressMediaHeroContent {
 
 export interface PressMediaContactCardContent {
   eyebrow: string;
+  headingTag?: HeadingTag;
   heading: string;
   phoneLabel: string;
   phoneHref: string;
@@ -411,6 +448,7 @@ export interface PressMediaContactCardContent {
 
 export interface PressMediaPageContent {
   seo: SeoContent;
+  breadcrumbs?: BreadcrumbItem[];
   hero: PressMediaHeroContent;
   tabs: PressMediaCategory[];
   searchPlaceholderDesktop: string;
@@ -431,6 +469,7 @@ export interface BlogCommentItem {
 
 export interface BlogPostItem {
   slug: string;
+  breadcrumbs?: BreadcrumbItem[];
   title: string;
   excerpt: string;
   tag: string;
@@ -460,17 +499,22 @@ export interface CommentFormContent {
 
 export interface JournalPageContent {
   seo: SeoContent;
+  breadcrumbs?: BreadcrumbItem[];
   hero: PressMediaHeroContent;
   latestHeading: string;
+  latestHeadingTag?: HeadingTag;
   allHeading: string;
+  allHeadingTag?: HeadingTag;
   sortLabel: string;
   sortOptions: BlogSortOption[];
   loadMoreLabel: string;
   featuredPost: BlogPostItem;
   posts: BlogPostItem[];
   relatedHeading: string;
+  relatedHeadingTag?: HeadingTag;
   relatedPosts: BlogPostItem[];
   commentsHeading: string;
+  commentsHeadingTag?: HeadingTag;
   commentForm: CommentFormContent;
   ctaBanner: CtaBannerContent;
 }
@@ -502,6 +546,9 @@ export interface PropertyRoomItem {
   price: string;
   priceSuffix: string;
   modalRateUnit: string;
+  modalCtaLabel?: string;
+  showModalCta?: boolean;
+  modalCtaUrl?: string;
   ctaLabel: string;
   description: string;
   image: MediaAsset;
@@ -541,7 +588,9 @@ export interface PropertySectionTabItem {
 export interface PropertyDetailsPageContent {
   slug: string;
   seo: SeoContent;
+  breadcrumbs?: BreadcrumbItem[];
   hero: {
+    headingTag?: HeadingTag;
     propertyName: string;
     locationLabel: string;
     primaryImage: MediaAsset;
@@ -550,10 +599,12 @@ export interface PropertyDetailsPageContent {
   bookingBar: {
     fields: BookingFieldConfig[];
     submitLabel: string;
+    showCta?: boolean;
   };
   sectionTabs: PropertySectionTabItem[];
   intro: {
     eyebrow: string;
+    headingTag?: HeadingTag;
     heading: string;
     description: string;
     desktopImage: MediaAsset;
@@ -561,11 +612,13 @@ export interface PropertyDetailsPageContent {
   };
   roomsSection: {
     eyebrow: string;
+    headingTag?: HeadingTag;
     heading: string;
     rooms: PropertyRoomItem[];
   };
   offersSection: {
     eyebrow: string;
+    headingTag?: HeadingTag;
     headingLines: string[];
     description: string;
     ctaLabel: string;
@@ -574,6 +627,7 @@ export interface PropertyDetailsPageContent {
   };
   experiencesSection: {
     eyebrow: string;
+    headingTag?: HeadingTag;
     heading: string;
     mobileEyebrow: string;
     mobileHeading: string;
@@ -584,6 +638,7 @@ export interface PropertyDetailsPageContent {
   };
   gallerySection: {
     eyebrow: string;
+    headingTag?: HeadingTag;
     heading: string;
     ctaLabel: string;
     images: {
@@ -595,8 +650,11 @@ export interface PropertyDetailsPageContent {
   };
   locationSection: {
     eyebrow: string;
+    headingTag?: HeadingTag;
     heading: string;
     mapImage: MediaAsset;
+    latitude?: number | null;
+    longitude?: number | null;
     markerLabel: string;
     cityLabel: string;
     parkLabel: string;
@@ -606,6 +664,7 @@ export interface PropertyDetailsPageContent {
   };
   destinationStory: {
     eyebrow: string;
+    headingTag?: HeadingTag;
     heading: string;
     description: string;
     connectedLabel: string;
@@ -614,11 +673,13 @@ export interface PropertyDetailsPageContent {
   };
   faqSection: {
     eyebrow: string;
+    headingTag?: HeadingTag;
     heading: string;
     items: PropertyFaqItem[];
   };
   ctaBanner: {
     eyebrow: string;
+    headingTag?: HeadingTag;
     heading: string;
     description: string;
     ctaLabel: string;
@@ -657,7 +718,9 @@ export interface OfferDetailedItem {
 
 export interface OffersPageContent {
   seo: SeoContent;
+  breadcrumbs?: BreadcrumbItem[];
   hero: {
+    headingTag?: HeadingTag;
     title: string;
     subtitle: string;
     backgroundImage: MediaAsset;
@@ -665,11 +728,13 @@ export interface OffersPageContent {
   };
   featured: {
     eyebrow: string;
+    headingTag?: HeadingTag;
     heading: string;
     items: OfferDetailedItem[];
   };
   allOffers: {
     eyebrow: string;
+    headingTag?: HeadingTag;
     heading: string;
     tabs: OfferCategoryTab[];
     hotelFilterLabel: string;
@@ -678,6 +743,7 @@ export interface OffersPageContent {
     items: OfferDetailedItem[];
   };
   helpStrip: {
+    headingTag?: HeadingTag;
     heading: string;
     description: string;
     phoneLabel: string;
@@ -737,6 +803,7 @@ export interface MirosCircleJoinWay {
 
 export interface MirosCircleJoinContent {
   eyebrow: string;
+  headingTag?: HeadingTag;
   heading: string;
   description: string;
   ways: MirosCircleJoinWay[];
@@ -755,7 +822,9 @@ export interface MirosCircleJoinContent {
 
 export interface MirosCirclePageContent {
   seo: SeoContent;
+  breadcrumbs?: BreadcrumbItem[];
   hero: {
+    headingTag?: HeadingTag;
     title: string;
     subtitle: string;
     desktopImage: MediaAsset;
@@ -768,6 +837,7 @@ export interface MirosCirclePageContent {
   };
   introduction: {
     eyebrow: string;
+    headingTag?: HeadingTag;
     heading: string;
     description: string;
     highlights?: MirosCircleHighlightItem[];
@@ -780,6 +850,7 @@ export interface MirosCirclePageContent {
   };
   benefits: {
     eyebrow: string;
+    headingTag?: HeadingTag;
     heading: string;
     description: string;
     tiers: MirosCircleTierItem[];
@@ -788,6 +859,7 @@ export interface MirosCirclePageContent {
   join?: MirosCircleJoinContent;
   howToBook: {
     eyebrow: string;
+    headingTag?: HeadingTag;
     heading: string;
     steps: MirosCircleStepItem[];
     form: {
@@ -812,6 +884,7 @@ export interface MirosCirclePageContent {
   };
   destinations: {
     eyebrow: string;
+    headingTag?: HeadingTag;
     heading: string;
     description: string;
     openingSoon?: string;
@@ -819,11 +892,13 @@ export interface MirosCirclePageContent {
   };
   faq: {
     eyebrow: string;
+    headingTag?: HeadingTag;
     heading: string;
     items: PropertyFaqItem[];
   };
   finalInvitation: {
     eyebrow: string;
+    headingTag?: HeadingTag;
     heading: string;
     ctaLabel: string;
     backgroundImage: MediaAsset;

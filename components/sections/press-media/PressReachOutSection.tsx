@@ -1,3 +1,4 @@
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { PressMediaContactCardContent } from "@/types/content";
 
 interface PressReachOutSectionProps {
@@ -15,9 +16,13 @@ export function PressReachOutSection({ content }: PressReachOutSectionProps) {
           <p className="font-secondary font-semibold uppercase text-[12px] leading-[18px] tracking-[1.8px] lg:text-meta text-ink-accent">
             {content.eyebrow}
           </p>
-          <h2 className="font-primary font-light text-[32px] leading-[37px] lg:text-h2 text-ink-primary">
+          <CmsHeading
+            as={content.headingTag}
+            defaultAs="h2"
+            className="font-primary font-light text-[32px] leading-[37px] lg:text-h2 text-ink-primary"
+          >
             {content.heading}
-          </h2>
+          </CmsHeading>
         </div>
 
         <div className="flex flex-col items-center gap-space-12 lg:gap-space-20">

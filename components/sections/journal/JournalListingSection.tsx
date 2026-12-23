@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import {
   ArrowRightIcon,
   CalendarIcon,
@@ -106,9 +107,13 @@ export function JournalListingSection({ content }: JournalListingSectionProps) {
 
         <div className="flex flex-col gap-space-32 lg:gap-space-56">
           <div className="flex items-center justify-between gap-space-24">
-            <h2 className="font-primary font-light text-[38px] leading-[42px] lg:text-h1 text-ink-primary">
+            <CmsHeading
+              as={content.latestHeadingTag}
+              defaultAs="h2"
+              className="font-primary font-light text-[38px] leading-[42px] lg:text-h1 text-ink-primary"
+            >
               {content.latestHeading}
-            </h2>
+            </CmsHeading>
 
             {/* Desktop Sort Dropdown (Figma 579:6601) */}
             <div ref={desktopDropdownRef} className="relative hidden lg:block w-[250px]">
@@ -231,9 +236,13 @@ export function JournalListingSection({ content }: JournalListingSectionProps) {
         className="mx-auto w-full max-w-canvas px-space-24 md:px-space-48 xl:px-space-160 pt-0 lg:pt-space-120 pb-space-32 lg:pb-space-120"
       >
         <div className="flex flex-col gap-space-32 lg:gap-space-56">
-          <h2 className="font-primary font-light text-[38px] leading-[42px] lg:text-h1 text-ink-primary">
+          <CmsHeading
+            as={content.allHeadingTag}
+            defaultAs="h2"
+            className="font-primary font-light text-[38px] leading-[42px] lg:text-h1 text-ink-primary"
+          >
             {content.allHeading}
-          </h2>
+          </CmsHeading>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-space-40 md:gap-x-space-32 lg:gap-x-space-40 lg:gap-y-space-56">
             {visiblePosts.map((post) => (

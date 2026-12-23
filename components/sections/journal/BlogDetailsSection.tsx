@@ -5,21 +5,27 @@ import { useState, type FormEvent } from "react";
 import { CalendarIcon, ShareIcon, UsersIcon } from "@/components/icons";
 import { BlogCard, BlogCompactCard } from "@/components/sections/journal/BlogCard";
 import { Button } from "@/components/ui/Button";
-import type { BlogCommentItem, BlogPostItem, CommentFormContent } from "@/types/content";
+import { CmsHeading } from "@/components/ui/CmsHeading";
+import { CmsRichText } from "@/components/ui/CmsRichText";
+import type { BlogCommentItem, BlogPostItem, CommentFormContent, HeadingTag } from "@/types/content";
 
 interface BlogDetailsSectionProps {
   post: BlogPostItem;
   commentsHeading: string;
+  commentsHeadingTag?: HeadingTag;
   commentForm: CommentFormContent;
   relatedHeading: string;
+  relatedHeadingTag?: HeadingTag;
   relatedPosts: BlogPostItem[];
 }
 
 export function BlogDetailsSection({
   post,
   commentsHeading,
+  commentsHeadingTag,
   commentForm,
   relatedHeading,
+  relatedHeadingTag,
   relatedPosts,
 }: BlogDetailsSectionProps) {
   const [copied, setCopied] = useState(false);
@@ -173,9 +179,7 @@ export function BlogDetailsSection({
 
           <div className="flex flex-col gap-[36px] lg:gap-space-48">
             <div className="space-y-space-24 font-secondary font-normal text-[16px] leading-[26px] lg:text-body-lg text-ink-secondary">
-              {post.introParagraphs.map((para, idx) => (
-                <p key={idx}>{para}</p>
-              ))}
+              <CmsRichText blocks={post.introParagraphs} />
             </div>
 
             <div className="flex flex-col gap-space-24 lg:gap-space-32">
@@ -195,9 +199,7 @@ export function BlogDetailsSection({
               </div>
 
               <div className="space-y-space-24 font-secondary font-normal text-[16px] leading-[26px] lg:text-body-lg text-ink-secondary">
-                {post.closingParagraphs.map((para, idx) => (
-                  <p key={idx}>{para}</p>
-                ))}
+                <CmsRichText blocks={post.closingParagraphs} />
               </div>
             </div>
           </div>
@@ -211,9 +213,13 @@ export function BlogDetailsSection({
       >
         <div className="mx-auto flex w-full max-w-container flex-col lg:flex-row gap-space-56 lg:gap-[80px]">
           <div className="flex flex-1 min-w-0 flex-col gap-space-24 lg:gap-space-56">
-            <h2 className="font-primary font-normal text-[25px] leading-[29px] lg:font-light lg:text-h1 text-ink-primary">
+            <CmsHeading
+              as={commentsHeadingTag}
+              defaultAs="h2"
+              className="font-primary font-normal text-[25px] leading-[29px] lg:font-light lg:text-h1 text-ink-primary"
+            >
               {commentsHeading}
-            </h2>
+            </CmsHeading>
 
             <div className="flex flex-col gap-space-24 lg:gap-space-48">
               {comments.map((comment) => (
@@ -355,9 +361,13 @@ export function BlogDetailsSection({
         className="w-full bg-surface-page px-space-24 md:px-space-48 xl:px-space-160 pt-[56px] pb-[56px] lg:py-space-120"
       >
         <div className="mx-auto flex w-full max-w-container flex-col gap-space-24 lg:gap-space-56">
-          <h2 className="font-primary font-normal text-[25px] leading-[29px] lg:font-light lg:text-h1 text-ink-primary">
+          <CmsHeading
+            as={relatedHeadingTag}
+            defaultAs="h2"
+            className="font-primary font-normal text-[25px] leading-[29px] lg:font-light lg:text-h1 text-ink-primary"
+          >
             {relatedHeading}
-          </h2>
+          </CmsHeading>
 
           {/* Mobile Compact Cards */}
           <div className="flex flex-col gap-space-24 lg:hidden">

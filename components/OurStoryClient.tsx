@@ -10,6 +10,8 @@ import { OriginStorySection } from "@/components/sections/our-story/OriginStoryS
 import { OurStoryHeroSection } from "@/components/sections/our-story/OurStoryHeroSection";
 import { PromiseAccordionSection } from "@/components/sections/our-story/PromiseAccordionSection";
 import { PropertyIntroSection } from "@/components/sections/our-story/PropertyIntroSection";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { OurStoryPageContent, SiteContent } from "@/types/content";
 
 const COOKIE_STORAGE_KEY = "miros_cookie_consent";
@@ -35,6 +37,16 @@ export function OurStoryClient({ site, story }: OurStoryClientProps) {
     <div className="min-h-screen w-full bg-surface-page text-ink-primary">
       <main>
         <OurStoryHeroSection header={site.header} hero={story.hero} />
+        <Breadcrumb
+          items={
+            story.breadcrumbs?.length
+              ? story.breadcrumbs
+              : [
+                  { label: "Home", href: "/" },
+                  { label: "Our Story", href: "/our-story" },
+                ]
+          }
+        />
         {story.beginning && (
           <section className="w-full bg-surface-page py-[56px] lg:py-space-120 px-space-24 md:px-space-48 xl:px-space-160 border-b border-stroke-divider">
             <div className="mx-auto flex w-full max-w-container flex-col lg:flex-row lg:items-end justify-between gap-space-24 lg:gap-space-120">
@@ -42,13 +54,17 @@ export function OurStoryClient({ site, story }: OurStoryClientProps) {
                 <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
                   {story.beginning.eyebrow}
                 </p>
-                <h2 className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary">
+                <CmsHeading
+                  as={story.beginning.headingTag}
+                  defaultAs="h2"
+                  className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary"
+                >
                   {story.beginning.headingLines.map((line, idx) => (
                     <span key={idx} className="block">
                       {line}
                     </span>
                   ))}
-                </h2>
+                </CmsHeading>
               </div>
               <p className="font-secondary font-normal text-[16px] leading-[26px] lg:text-lead text-ink-secondary lg:max-w-[680px]">
                 {story.beginning.description}

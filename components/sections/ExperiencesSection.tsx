@@ -75,6 +75,7 @@ export function ExperiencesSection({ content }: ExperiencesSectionProps) {
         <SectionHeader
           eyebrow={content.eyebrow}
           heading={content.heading}
+          headingAs={content.headingTag}
           eyebrowClassName="text-[12px] leading-[1.3] tracking-[1.8px] lg:text-eyebrow"
           headingClassName="text-[38px] leading-[1.1] md:text-[52px] md:leading-[58px] lg:text-h1"
           rightSlot={

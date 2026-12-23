@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { CmsHeading } from "@/components/ui/CmsHeading";
 import type { IslandsSectionContent } from "@/types/content";
 
 interface IslandsSectionProps {
@@ -14,9 +15,13 @@ export function IslandsSection({ content }: IslandsSectionProps) {
           <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] lg:text-eyebrow uppercase text-ink-accent">
             {content.eyebrow}
           </p>
-          <h2 className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary">
+          <CmsHeading
+            as={content.headingTag}
+            defaultAs="h2"
+            className="font-primary font-light text-[38px] leading-[42px] md:text-[52px] md:leading-[58px] lg:text-h1 text-ink-primary"
+          >
             {content.heading}
-          </h2>
+          </CmsHeading>
         </div>
 
         <div className="flex lg:grid lg:grid-cols-3 gap-space-16 lg:gap-space-32 overflow-x-auto lg:overflow-visible no-scrollbar -mx-space-24 px-space-24 lg:mx-0 lg:px-0">
