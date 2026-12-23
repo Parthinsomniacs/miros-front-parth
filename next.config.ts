@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
         hostname: "miros-strapi-parth.onrender.com",
         pathname: "/uploads/**",
       },
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+        pathname: "/**",
+      },
     ],
   },
 };
