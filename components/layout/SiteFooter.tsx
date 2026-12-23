@@ -40,8 +40,8 @@ export function SiteFooter({ content, onOpenCookieSettings }: SiteFooterProps) {
       className="w-full bg-surface-inverse text-ink-inverse pt-[56px] pb-space-32 lg:pt-space-72 lg:pb-space-48"
     >
       <div className="mx-auto flex w-full max-w-canvas flex-col gap-space-40 px-space-24 md:px-space-48 xl:px-space-160">
-        <div className="flex flex-col gap-space-40 xl:flex-row xl:items-start">
-          <div className="shrink-0 xl:w-[358px] flex flex-col gap-space-12">
+        <div className="flex flex-col gap-space-40 xl:flex-row xl:items-start xl:justify-between">
+          <div className="shrink-0 xl:w-[240px] 2xl:w-[300px] flex flex-col gap-space-12">
             <Link
               href="/"
               aria-label="MIROS Hospitality home"
@@ -56,9 +56,9 @@ export function SiteFooter({ content, onOpenCookieSettings }: SiteFooterProps) {
             )}
           </div>
 
-          <div className="grid flex-1 grid-cols-2 gap-x-space-24 gap-y-space-32 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-7 xl:gap-x-space-32">
+          <div className="grid flex-1 min-w-0 grid-cols-2 gap-x-space-24 gap-y-space-32 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 2xl:flex 2xl:flex-wrap 2xl:justify-between 2xl:gap-x-space-24 2xl:gap-y-space-32">
             {content.columns.map((column) => (
-              <div key={column.id} className="flex flex-col gap-space-24">
+              <div key={column.id} className="min-w-0 flex flex-col gap-space-24">
                 <h3 className="font-secondary font-normal text-footer-heading text-ink-inverse">
                   {column.title}
                 </h3>
@@ -69,7 +69,7 @@ export function SiteFooter({ content, onOpenCookieSettings }: SiteFooterProps) {
                     const isExternal =
                       item.href.startsWith("http") || item.href.startsWith("mailto:");
                     const linkClass =
-                      "inline-flex items-center gap-[10px] font-secondary font-normal text-footer-link text-ink-inverse-secondary hover:text-ink-inverse transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stroke-inverse";
+                      "inline-flex items-center gap-[10px] font-secondary font-normal text-footer-link text-ink-inverse-secondary hover:text-ink-inverse transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stroke-inverse break-words [overflow-wrap:anywhere]";
 
                     return (
                       <li key={`${column.id}-${item.label}`}>
