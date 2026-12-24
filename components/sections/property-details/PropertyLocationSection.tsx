@@ -11,9 +11,9 @@ export function PropertyLocationSection({ locationSection }: PropertyLocationSec
   return (
     <section
       id="location"
-      className="scroll-mt-[130px] w-full bg-surface-page py-[56px] lg:py-space-120 px-space-20 md:px-space-48 xl:px-space-160"
+      className="scroll-mt-[130px] w-full bg-surface-page py-[56px] lg:py-space-120 px-space-20 md:px-space-48 xl:px-space-72 2xl:px-space-160"
     >
-      <div className="mx-auto flex w-full max-w-container flex-col lg:flex-row lg:items-center gap-space-24 lg:gap-[100px]">
+      <div className="mx-auto flex w-full max-w-container flex-col lg:flex-row lg:items-center gap-space-24 lg:gap-space-48 xl:gap-space-64 2xl:gap-[100px]">
         {/* Mobile Header (shown above map on <lg) */}
         <div className="flex flex-col gap-space-12 lg:hidden">
           <p className="font-secondary font-semibold text-[12px] leading-[18px] tracking-[1.8px] uppercase text-ink-accent">
@@ -29,7 +29,7 @@ export function PropertyLocationSection({ locationSection }: PropertyLocationSec
         </div>
 
         {/* Left Map Canvas (Live Google Map when lat/long set, otherwise illustrative image) */}
-        <div className="relative h-[256px] sm:h-[400px] lg:h-[600px] w-full lg:w-[820px] shrink-0 overflow-hidden bg-[#e8e0d0]">
+        <div className="relative h-[256px] sm:h-[400px] lg:h-[520px] xl:h-[600px] w-full lg:w-[48%] xl:w-[50%] lg:max-w-[820px] shrink-0 overflow-hidden bg-[#e8e0d0]">
           {locationSection.latitude != null && locationSection.longitude != null ? (
             <GooglePropertyMap
               latitude={locationSection.latitude}
@@ -114,7 +114,7 @@ export function PropertyLocationSection({ locationSection }: PropertyLocationSec
         </div>
 
         {/* Right How to Reach Details */}
-        <div className="flex flex-1 flex-col gap-space-24 lg:gap-[28px]">
+        <div className="flex flex-1 min-w-0 flex-col gap-space-24 lg:gap-[28px]">
           <div className="hidden lg:flex flex-col gap-[28px]">
             <p className="font-secondary font-semibold text-eyebrow uppercase text-ink-accent">
               {locationSection.eyebrow}
@@ -122,7 +122,7 @@ export function PropertyLocationSection({ locationSection }: PropertyLocationSec
             <CmsHeading
               as={locationSection.headingTag}
               defaultAs="h2"
-              className="font-primary font-light text-h1 text-ink-primary"
+              className="font-primary font-light text-[44px] leading-[48px] xl:text-h1 text-ink-primary"
             >
               {locationSection.heading}
             </CmsHeading>
@@ -132,12 +132,12 @@ export function PropertyLocationSection({ locationSection }: PropertyLocationSec
             {locationSection.rows.map((row) => (
               <div
                 key={row.category}
-                className="flex flex-col lg:flex-row gap-space-6 lg:gap-[28px] py-[18px] lg:py-[22px]"
+                className="flex flex-col lg:flex-row gap-space-6 lg:gap-space-16 xl:gap-[28px] py-[18px] lg:py-[22px]"
               >
-                <p className="lg:w-[140px] shrink-0 font-secondary font-semibold text-[12px] leading-[18px] lg:text-[14px] tracking-[1.8px] uppercase text-ink-secondary">
+                <p className="lg:w-[110px] xl:w-[120px] 2xl:w-[140px] shrink-0 font-secondary font-semibold text-[12px] leading-[18px] lg:text-[14px] tracking-[1.8px] uppercase text-ink-secondary">
                   {row.category}
                 </p>
-                <div className="flex flex-col gap-space-4 font-secondary font-normal text-[16px] leading-[26px] lg:text-[18px] lg:leading-[32px] text-ink-primary">
+                <div className="flex flex-1 min-w-0 flex-col gap-space-4 font-secondary font-normal text-[16px] leading-[26px] lg:text-[18px] lg:leading-[32px] text-ink-primary">
                   {row.details.map((line, idx) => (
                     <p key={idx}>{line}</p>
                   ))}
