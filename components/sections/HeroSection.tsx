@@ -253,17 +253,19 @@ export function HeroSection({ header, hero }: HeroSectionProps) {
 
         {/* Hero introduction: pb-[204px] mobile (647:9818) / pb-[139px] desktop (647:8931) */}
         <div className="relative z-10 mx-auto w-full max-w-canvas px-space-24 md:px-space-48 xl:px-space-160 pb-[204px] lg:pb-[139px]">
-          <CmsHeading
-            as={hero.headingTag}
-            defaultAs="h1"
-            className="max-w-[1000px] font-primary font-light text-[38px] leading-[1.06] md:text-[56px] md:leading-[62px] lg:text-h1 text-ink-inverse"
-          >
-            {hero.titleLines.map((line, idx) => (
-              <span key={idx} className="block">
-                {line}
-              </span>
-            ))}
-          </CmsHeading>
+          {hero.titleLines.length > 0 && (
+            <CmsHeading
+              as={hero.headingTag}
+              defaultAs="h1"
+              className="max-w-[1000px] font-primary font-light text-[38px] leading-[1.06] md:text-[56px] md:leading-[62px] lg:text-h1 text-ink-inverse"
+            >
+              {hero.titleLines.map((line, idx) => (
+                <span key={idx} className="block">
+                  {line}
+                </span>
+              ))}
+            </CmsHeading>
+          )}
         </div>
       </div>
 

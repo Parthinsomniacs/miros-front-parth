@@ -5,7 +5,6 @@ export const homeContent: HomePageContent = {
   seo: siteContent.seo,
   hero: {
     titleLines: ["Reignite Your Spirit", "of Discovery"],
-    isPlaceholderTitle: false,
     overlayImage: {
       src: "/assets/hero/hero-overlay.jpg",
       alt: "MIROS open-air timber pavilion with woven pendant lanterns and pool",

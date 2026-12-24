@@ -94,7 +94,6 @@ export interface BookingFieldConfig {
 export interface HeroContent {
   headingTag?: HeadingTag;
   titleLines: string[];
-  isPlaceholderTitle?: boolean;
   overlayImage: MediaAsset;
   bookingSearch: {
     fields: BookingFieldConfig[];
