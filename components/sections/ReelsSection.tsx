@@ -73,7 +73,7 @@ export function ReelsSection({ content }: ReelsSectionProps) {
   return (
     <section
       id="reels"
-      className="w-full bg-surface-page py-[56px] lg:py-space-120 px-space-24 md:px-space-48 xl:px-space-160"
+      className="w-full bg-surface-page pt-0 pb-[56px] lg:pt-0 lg:pb-space-120 px-space-24 md:px-space-48 xl:px-space-160"
     >
       <div className="mx-auto flex w-full max-w-container flex-col gap-space-32 lg:gap-space-48">
         <SectionHeader

@@ -183,7 +183,7 @@ export function DestinationsSection({ content }: DestinationsSectionProps) {
                 <h3 className="font-primary font-normal text-[25px] leading-[1.14] lg:text-h4 text-ink-primary">
                   {property.title}
                 </h3>
-                <p className="font-secondary font-normal text-[15px] leading-[1.5] lg:text-body-lg text-ink-secondary">
+                <p className="line-clamp-2 font-secondary font-normal text-[15px] leading-[1.5] lg:text-body-lg text-ink-secondary">
                   {property.description}
                 </p>
               </div>
