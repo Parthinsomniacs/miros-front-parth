@@ -121,7 +121,7 @@ export function CircleJoinSection({ join }: CircleJoinSectionProps) {
                 placeholder={join.fullNamePlaceholder}
                 value={fullName}
                 onChange={(e) => {
-                  setFullName(e.target.value);
+                  setFullName(e.target.value.replace(/[^a-zA-Z\s]/g, ""));
                   setSubmitted(false);
                 }}
                 className={inputCls}

@@ -128,7 +128,13 @@ export function ContactFormSection({ content }: ContactFormSectionProps) {
             id={`contact-${field.id}`}
             name={field.id}
             value={values[field.id]}
-            onChange={(e) => handleChange(field.id, e.target.value)}
+            onChange={(e) => {
+              const nextVal =
+                field.id === "name"
+                  ? e.target.value.replace(/[^a-zA-Z\s]/g, "")
+                  : e.target.value;
+              handleChange(field.id, nextVal);
+            }}
             placeholder={field.placeholder}
             required={field.required}
             aria-invalid={Boolean(error)}
@@ -141,7 +147,13 @@ export function ContactFormSection({ content }: ContactFormSectionProps) {
             type={field.type}
             name={field.id}
             value={values[field.id]}
-            onChange={(e) => handleChange(field.id, e.target.value)}
+            onChange={(e) => {
+              const nextVal =
+                field.id === "name"
+                  ? e.target.value.replace(/[^a-zA-Z\s]/g, "")
+                  : e.target.value;
+              handleChange(field.id, nextVal);
+            }}
             placeholder={field.placeholder}
             required={field.required}
             aria-invalid={Boolean(error)}

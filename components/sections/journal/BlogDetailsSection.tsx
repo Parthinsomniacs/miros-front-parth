@@ -266,7 +266,7 @@ export function BlogDetailsSection({
                     type="text"
                     value={name}
                     onChange={(e) => {
-                      setName(e.target.value);
+                      setName(e.target.value.replace(/[^a-zA-Z\s]/g, ""));
                       if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                     }}
                     placeholder={commentForm.namePlaceholder}

@@ -165,7 +165,9 @@ export function CircleHowToBookSection({
                 aria-label={form.fullNamePlaceholder}
                 placeholder={form.fullNamePlaceholder}
                 value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
+                onChange={(e) =>
+                  setFullName(e.target.value.replace(/[^a-zA-Z\s]/g, ""))
+                }
                 className={inputCls}
               />
               <input
