@@ -6,12 +6,6 @@ export const homeContent: HomePageContent = {
   hero: {
     titleLines: ["Reignite Your Spirit", "of Discovery"],
     isPlaceholderTitle: false,
-    backgroundImage: {
-      src: "/assets/hero/hero-courtyard.jpg",
-      alt: "MIROS courtyard lounge overlooking lush gardens",
-      width: 1376,
-      height: 768,
-    },
     overlayImage: {
       src: "/assets/hero/hero-overlay.jpg",
       alt: "MIROS open-air timber pavilion with woven pendant lanterns and pool",

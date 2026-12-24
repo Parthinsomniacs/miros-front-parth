@@ -95,7 +95,6 @@ export interface HeroContent {
   headingTag?: HeadingTag;
   titleLines: string[];
   isPlaceholderTitle?: boolean;
-  backgroundImage: MediaAsset;
   overlayImage: MediaAsset;
   bookingSearch: {
     fields: BookingFieldConfig[];

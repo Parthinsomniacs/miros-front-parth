@@ -227,14 +227,6 @@ export function HeroSection({ header, hero }: HeroSectionProps) {
       {/* Hero viewport: 640px mobile (647:9818) / 908px desktop (647:8931) */}
       <div className="relative w-full h-[640px] md:h-[760px] lg:h-[908px] bg-black overflow-hidden flex flex-col justify-between">
         <Image
-          src={hero.backgroundImage.src}
-          alt={hero.backgroundImage.alt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-top"
-        />
-        <Image
           src={hero.overlayImage.src}
           alt={hero.overlayImage.alt}
           fill
