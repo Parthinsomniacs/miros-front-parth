@@ -141,6 +141,21 @@ body {
   animation: pillar-progress 5s linear forwards;
 }
 
+@keyframes header-slide-down {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-header-slide-down {
+  animation: header-slide-down 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-press-marquee {
     animation: none;

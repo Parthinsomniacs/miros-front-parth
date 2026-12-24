@@ -22,7 +22,17 @@ export function SiteHeader({ content, tone = "inverse" }: SiteHeaderProps) {
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [mobileAccordionId, setMobileAccordionId] = useState<string | null>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    function handleScroll() {
+      setIsScrolled(window.scrollY > 80);
+    }
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     function handleOutsideClick(event: MouseEvent) {
@@ -56,10 +66,20 @@ export function SiteHeader({ content, tone = "inverse" }: SiteHeaderProps) {
   const colB = activeDropdownItem?.dropdownItems?.filter((i) => i.column === "b") ?? [];
 
   return (
-    <header
-      ref={headerRef}
-      className="relative z-40 w-full h-[76px] lg:h-[112px] flex items-center"
-    >
+    <>
+      {isScrolled && <div aria-hidden="true" className="h-[76px] lg:h-[112px] w-full shrink-0" />}
+      <header
+        ref={headerRef}
+        className={`w-full flex items-center transition-colors duration-300 ${
+          isScrolled
+            ? `fixed top-0 left-0 right-0 z-50 h-[72px] lg:h-[84px] animate-header-slide-down backdrop-blur-md shadow-md ${
+                isDark
+                  ? "bg-white/95 border-b border-stroke-subtle"
+                  : "bg-[#1a1a1a]/95"
+              }`
+            : "relative z-40 h-[76px] lg:h-[112px]"
+        }`}
+      >
       <div className="mx-auto flex w-full max-w-canvas items-center justify-between gap-space-16 lg:gap-space-40 px-space-20 md:px-space-48 xl:px-space-160">
         <Link
           href="/"
@@ -335,5 +355,6 @@ export function SiteHeader({ content, tone = "inverse" }: SiteHeaderProps) {
         </div>
       )}
     </header>
+    </>
   );
 }
