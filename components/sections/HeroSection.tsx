@@ -29,6 +29,7 @@ interface BookingDropdownProps {
   options: string[];
   includeEmptyOption?: string;
   icon: ReactNode;
+  showChevron?: boolean;
   isActive: boolean;
   onToggle: () => void;
   onClose: () => void;
@@ -44,6 +45,7 @@ function BookingDropdown({
   options,
   includeEmptyOption,
   icon,
+  showChevron = true,
   isActive,
   onToggle,
   onClose,
@@ -103,12 +105,14 @@ function BookingDropdown({
         >
           {displayText}
         </span>
-        <ChevronDownIcon
-          size={16}
-          className={`pointer-events-none shrink-0 text-icon-default transition-transform duration-200 ${
-            isActive ? "rotate-180" : ""
-          }`}
-        />
+        {showChevron && (
+          <ChevronDownIcon
+            size={16}
+            className={`pointer-events-none shrink-0 text-icon-default transition-transform duration-200 ${
+              isActive ? "rotate-180" : ""
+            }`}
+          />
+        )}
       </button>
 
       {isActive && (
@@ -281,9 +285,11 @@ export function HeroSection({ header, hero }: HeroSectionProps) {
           {/* Destination / City */}
           <BookingDropdown
             id="booking-destination"
-            label="Destination / City"
+            label={hero.bookingSearch.fields.find((f) => f.id === "destination")?.label || "Destination / City"}
+            placeholder={hero.bookingSearch.fields.find((f) => f.id === "destination")?.placeholder}
             value={destination}
             options={destOptions}
+            showChevron={hero.bookingSearch.fields.find((f) => f.id === "destination")?.showChevron ?? true}
             icon={<MapPinIcon className="shrink-0 text-icon-strong" />}
             isActive={activeField === "destination"}
             onToggle={() =>
@@ -305,11 +311,12 @@ export function HeroSection({ header, hero }: HeroSectionProps) {
           {/* Property */}
           <BookingDropdown
             id="booking-property"
-            label="Property"
+            label={hero.bookingSearch.fields.find((f) => f.id === "property")?.label || "Property"}
             value={property}
-            placeholder="Properties"
-            includeEmptyOption="Properties"
+            placeholder={hero.bookingSearch.fields.find((f) => f.id === "property")?.placeholder || "Properties"}
+            includeEmptyOption={hero.bookingSearch.fields.find((f) => f.id === "property")?.placeholder || "Properties"}
             options={propOptions}
+            showChevron={hero.bookingSearch.fields.find((f) => f.id === "property")?.showChevron ?? true}
             icon={
               <MapPinIcon
                 className={`shrink-0 ${property ? "text-icon-strong" : "text-icon-default"}`}
@@ -329,7 +336,7 @@ export function HeroSection({ header, hero }: HeroSectionProps) {
                 activeField === "checkIn" ? "text-ink-primary" : "text-ink-label"
               }`}
             >
-              Check-in
+              {hero.bookingSearch.fields.find((f) => f.id === "checkIn")?.label || "Check-in"}
             </label>
             <div
               className={`relative flex h-[48px] items-center gap-space-12 px-space-16 py-space-12 transition-colors ${
@@ -346,14 +353,14 @@ export function HeroSection({ header, hero }: HeroSectionProps) {
                   checkIn ? "text-ink-primary" : "text-ink-placeholder"
                 }`}
               >
-                {checkIn ? formatDateDDMMYY(checkIn) : "Add date"}
+                {checkIn ? formatDateDDMMYY(checkIn) : hero.bookingSearch.fields.find((f) => f.id === "checkIn")?.placeholder || "Add date"}
               </span>
               <input
                 id="booking-checkin"
                 type="date"
                 value={checkIn}
                 min={today}
-                aria-label="Check-in"
+                aria-label={hero.bookingSearch.fields.find((f) => f.id === "checkIn")?.label || "Check-in"}
                 onFocus={() => setActiveField("checkIn")}
                 onBlur={() => setActiveField(null)}
                 onClick={(e) => e.currentTarget.showPicker?.()}
@@ -377,7 +384,7 @@ export function HeroSection({ header, hero }: HeroSectionProps) {
                 activeField === "checkOut" ? "text-ink-primary" : "text-ink-label"
               }`}
             >
-              Check-out
+              {hero.bookingSearch.fields.find((f) => f.id === "checkOut")?.label || "Check-out"}
             </label>
             <div
               className={`relative flex h-[48px] items-center gap-space-12 px-space-16 py-space-12 transition-colors ${
@@ -394,14 +401,14 @@ export function HeroSection({ header, hero }: HeroSectionProps) {
                   checkOut ? "text-ink-primary" : "text-ink-placeholder"
                 }`}
               >
-                {checkOut ? formatDateDDMMYY(checkOut) : "Add date"}
+                {checkOut ? formatDateDDMMYY(checkOut) : hero.bookingSearch.fields.find((f) => f.id === "checkOut")?.placeholder || "Add date"}
               </span>
               <input
                 id="booking-checkout"
                 type="date"
                 value={checkOut}
                 min={checkIn || today}
-                aria-label="Check-out"
+                aria-label={hero.bookingSearch.fields.find((f) => f.id === "checkOut")?.label || "Check-out"}
                 onFocus={() => setActiveField("checkOut")}
                 onBlur={() => setActiveField(null)}
                 onClick={(e) => e.currentTarget.showPicker?.()}
@@ -414,9 +421,11 @@ export function HeroSection({ header, hero }: HeroSectionProps) {
           {/* Guests (full-width on mobile 2-col grid per 647:9883) */}
           <BookingDropdown
             id="booking-guests"
-            label="Guests"
+            label={hero.bookingSearch.fields.find((f) => f.id === "guests")?.label || "Guests"}
+            placeholder={hero.bookingSearch.fields.find((f) => f.id === "guests")?.placeholder}
             value={guests}
             options={guestOptions}
+            showChevron={hero.bookingSearch.fields.find((f) => f.id === "guests")?.showChevron ?? true}
             icon={
               <UsersIcon
                 className={`shrink-0 ${guests ? "text-icon-strong" : "text-icon-default"}`}
