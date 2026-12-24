@@ -16,7 +16,7 @@ export function CmsHeading({
   className,
   children,
 }: CmsHeadingProps) {
-  const Tag = as ?? defaultAs;
+  const Tag = as && as !== ("default" as HeadingTag) ? as : defaultAs;
   return (
     <Tag id={id} className={className}>
       {children}
