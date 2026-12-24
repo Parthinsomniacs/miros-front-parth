@@ -15,6 +15,8 @@ export function ExclusiveOffersSection({ content }: ExclusiveOffersSectionProps)
   const trackRef = useRef<HTMLDivElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
+  const hasDesktopOverflow = content.cards.length > 3;
+  const hasMobileOverflow = content.cards.length > 1;
 
   const updateScrollButtons = useCallback(() => {
     const track = trackRef.current;
@@ -65,34 +67,44 @@ export function ExclusiveOffersSection({ content }: ExclusiveOffersSectionProps)
           <p className="font-secondary font-normal text-[16px] leading-[1.55] lg:text-body-lg text-ink-secondary">
             {content.description}
           </p>
-          <div className="hidden md:flex items-center gap-space-12 pt-space-24">
-            <CircleIconButton
-              direction="prev"
-              variant="outline"
-              aria-label="Previous offer"
-              disabled={!canPrev}
-              onClick={() => scrollByCard("prev")}
-            />
-            <CircleIconButton
-              direction="next"
-              variant="filled"
-              aria-label="Next offer"
-              disabled={!canNext}
-              onClick={() => scrollByCard("next")}
-            />
-          </div>
+          {(hasMobileOverflow || hasDesktopOverflow) && (
+            <div
+              className={`items-center gap-space-12 pt-space-12 md:pt-space-24 ${
+                hasDesktopOverflow ? "flex" : "flex md:hidden"
+              }`}
+            >
+              <CircleIconButton
+                direction="prev"
+                variant="outline"
+                aria-label="Previous offer"
+                disabled={!canPrev}
+                onClick={() => scrollByCard("prev")}
+              />
+              <CircleIconButton
+                direction="next"
+                variant="filled"
+                aria-label="Next offer"
+                disabled={!canNext}
+                onClick={() => scrollByCard("next")}
+              />
+            </div>
+          )}
         </div>
 
         {/* Right 3 offer cards matching Figma 647:8983 / 647:9990 */}
         <div
           ref={trackRef}
           onScroll={updateScrollButtons}
-          className="flex md:grid md:grid-cols-3 flex-1 gap-space-24 lg:gap-space-32 overflow-x-auto md:overflow-visible no-scrollbar scroll-smooth min-w-0 -mx-space-24 px-space-24 md:mx-0 md:px-0"
+          className={`flex flex-1 gap-space-24 lg:gap-space-32 overflow-x-auto no-scrollbar scroll-smooth min-w-0 -mx-space-24 px-space-24 md:mx-0 md:px-0 ${
+            hasDesktopOverflow ? "" : "md:grid md:grid-cols-3 md:overflow-visible"
+          }`}
         >
           {content.cards.map((card) => (
             <article
               key={card.id}
-              className="group flex w-[290px] sm:w-[320px] md:w-auto shrink-0 flex-col gap-space-20"
+              className={`group flex w-[290px] sm:w-[320px] shrink-0 flex-col gap-space-20 ${
+                hasDesktopOverflow ? "md:w-[calc((100%-64px)/3)]" : "md:w-auto"
+              }`}
             >
               <div className="relative h-[340px] lg:h-[460px] w-full overflow-hidden bg-surface-page">
                 <Image
