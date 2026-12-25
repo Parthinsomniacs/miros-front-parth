@@ -13,6 +13,7 @@ import { ReelsSection } from "@/components/sections/ReelsSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { StayPillarsSection } from "@/components/sections/StayPillarsSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
+import { LeadFormModal } from "@/components/ui/LeadFormModal";
 import type { HomePageContent, SiteContent } from "@/types/content";
 
 const COOKIE_STORAGE_KEY = "miros_cookie_consent";
@@ -24,6 +25,7 @@ interface HomePageClientProps {
 
 export function HomePageClient({ site, home }: HomePageClientProps) {
   const [cookieOpen, setCookieOpen] = useState(false);
+  const [leadModalOpen, setLeadModalOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -58,11 +60,20 @@ export function HomePageClient({ site, home }: HomePageClientProps) {
         <ExclusiveOffersSection content={home.offers} />
         <TestimonialsSection content={home.testimonials} />
         <PressTickerSection content={home.pressTicker} />
-        <CtaBannerSection content={home.ctaBanner} />
+        <CtaBannerSection
+          content={home.ctaBanner}
+          onPrimaryCtaClick={() => setLeadModalOpen(true)}
+        />
       </main>
 
       <SiteFooter content={site.footer} onOpenCookieSettings={() => setCookieOpen(true)} />
       <CookiePopup content={site.cookiePopup} open={cookieOpen} onConsent={handleConsent} />
+      <LeadFormModal
+        open={leadModalOpen}
+        onClose={() => setLeadModalOpen(false)}
+        content={home.leadModal}
+        fallbackImage={home.ctaBanner.backgroundImage.src}
+      />
     </div>
   );
 }

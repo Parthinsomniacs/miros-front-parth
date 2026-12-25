@@ -240,6 +240,24 @@ export interface CtaBannerContent {
   backgroundImage: MediaAsset;
 }
 
+export interface LeadModalContent {
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
+  image?: MediaAsset;
+  nameLabel?: string;
+  namePlaceholder?: string;
+  phoneLabel?: string;
+  phonePlaceholder?: string;
+  cityLabel?: string;
+  cityPlaceholder?: string;
+  guestsLabel?: string;
+  guestsPlaceholder?: string;
+  submitLabel?: string;
+  disclaimer?: string;
+  guestOptions?: string[];
+}
+
 export interface HomePageContent {
   seo: SeoContent;
   hero: HeroContent;
@@ -252,6 +270,7 @@ export interface HomePageContent {
   testimonials: TestimonialsContent;
   pressTicker: PressTickerContent;
   ctaBanner: CtaBannerContent;
+  leadModal?: LeadModalContent;
 }
 
 export interface OurStoryHeroContent {

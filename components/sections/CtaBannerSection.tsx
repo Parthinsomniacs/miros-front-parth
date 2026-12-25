@@ -5,9 +5,10 @@ import type { CtaBannerContent } from "@/types/content";
 
 interface CtaBannerSectionProps {
   content: CtaBannerContent;
+  onPrimaryCtaClick?: () => void;
 }
 
-export function CtaBannerSection({ content }: CtaBannerSectionProps) {
+export function CtaBannerSection({ content, onPrimaryCtaClick }: CtaBannerSectionProps) {
   return (
     <section
       id="cta-book"
@@ -51,9 +52,20 @@ export function CtaBannerSection({ content }: CtaBannerSectionProps) {
 
         <div className="flex flex-wrap items-center gap-space-16 lg:gap-space-24">
           <div className="w-[210px]">
-            <Button variant="outline-light" href={content.ctaHref} className="w-full">
-              {content.ctaLabel}
-            </Button>
+            {onPrimaryCtaClick ? (
+              <Button
+                variant="outline-light"
+                type="button"
+                onClick={onPrimaryCtaClick}
+                className="w-full"
+              >
+                {content.ctaLabel}
+              </Button>
+            ) : (
+              <Button variant="outline-light" href={content.ctaHref} className="w-full">
+                {content.ctaLabel}
+              </Button>
+            )}
           </div>
           {content.secondaryCtaLabel && content.secondaryCtaHref && (
             <Button
