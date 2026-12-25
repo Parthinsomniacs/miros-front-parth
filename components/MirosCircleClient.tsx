@@ -69,6 +69,7 @@ export function MirosCircleClient({ site, circle }: MirosCircleClientProps) {
           heading={circle.faq.heading}
           headingTag={circle.faq.headingTag}
           items={circle.faq.items}
+          initialVisibleCount={circle.faq.initialVisibleCount}
         />
         <CircleFinalCtaSection finalInvitation={circle.finalInvitation} />
       </main>

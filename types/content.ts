@@ -673,6 +673,7 @@ export interface PropertyDetailsPageContent {
     eyebrow: string;
     headingTag?: HeadingTag;
     heading: string;
+    initialVisibleCount?: number;
     items: PropertyFaqItem[];
   };
   ctaBanner: {
@@ -892,6 +893,7 @@ export interface MirosCirclePageContent {
     eyebrow: string;
     headingTag?: HeadingTag;
     heading: string;
+    initialVisibleCount?: number;
     items: PropertyFaqItem[];
   };
   finalInvitation: {

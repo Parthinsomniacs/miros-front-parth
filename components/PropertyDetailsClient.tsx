@@ -67,6 +67,7 @@ export function PropertyDetailsClient({ site, property }: PropertyDetailsClientP
           heading={property.faqSection.heading}
           headingTag={property.faqSection.headingTag}
           items={property.faqSection.items}
+          initialVisibleCount={property.faqSection.initialVisibleCount}
         />
         <PropertyCtaSection ctaBanner={property.ctaBanner} />
       </main>

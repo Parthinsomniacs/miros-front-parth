@@ -10,6 +10,7 @@ interface PropertyFaqSectionProps {
   heading: string;
   headingTag?: HeadingTag;
   items: PropertyFaqItem[];
+  initialVisibleCount?: number;
   scrollMarginClass?: string;
 }
 
@@ -19,9 +20,15 @@ export function PropertyFaqSection({
   heading,
   headingTag,
   items,
+  initialVisibleCount = 5,
   scrollMarginClass = "scroll-mt-[130px]",
 }: PropertyFaqSectionProps) {
   const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
+  const [showAll, setShowAll] = useState(false);
+
+  const visibleLimit = initialVisibleCount > 0 ? initialVisibleCount : 5;
+  const hasMore = items.length > visibleLimit;
+  const visibleItems = showAll || !hasMore ? items : items.slice(0, visibleLimit);
 
   return (
     <section
@@ -42,8 +49,9 @@ export function PropertyFaqSection({
           </CmsHeading>
         </div>
 
-        <div className="flex flex-1 flex-col divide-y divide-stroke-divider border-t border-b border-stroke-divider">
-          {items.map((item) => {
+        <div className="flex flex-1 flex-col">
+          <div className="flex flex-col divide-y divide-stroke-divider border-t border-b border-stroke-divider">
+            {visibleItems.map((item) => {
             const isOpen = item.id === openId;
             return (
               <div key={item.id} className="py-space-24 lg:py-space-32">
@@ -83,6 +91,19 @@ export function PropertyFaqSection({
               </div>
             );
           })}
+          </div>
+
+          {hasMore && (
+            <div className="pt-space-24 lg:pt-space-32">
+              <button
+                type="button"
+                onClick={() => setShowAll((prev) => !prev)}
+                className="inline-flex items-center gap-space-8 border border-stroke-strong px-space-24 py-space-12 font-secondary font-medium text-[14px] uppercase tracking-[1.4px] text-ink-primary transition-colors duration-200 hover:bg-surface-inverse hover:text-ink-inverse focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stroke-action-primary"
+              >
+                {showAll ? "Show Less FAQs" : "View More FAQs"}
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>
